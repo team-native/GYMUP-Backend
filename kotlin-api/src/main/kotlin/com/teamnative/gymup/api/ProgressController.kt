@@ -187,7 +187,7 @@ class ProgressController(
             "stage" to stage,
             "modelKey" to stage.lowercase().replace(" ", "_"),
             "morphValue" to growth / 100.0,
-            "equippedItems" to emptyList<Any>(),
+            "equippedItems" to itemDetails(userId).filter { it["equipped"] == true },
             "weeklyGoal" to (profile?.payload?.int("weeklyWorkoutTarget") ?: 0),
         )
     }
@@ -218,10 +218,24 @@ class ProgressController(
         @RequestParam(required = false) cursor: String?,
         @RequestParam(defaultValue = "20") size: Int,
     ): Map<String, Any?> {
-        userId(request)
-        if (size !in 1..100) throw ApiException(HttpStatus.BAD_REQUEST, "INVALID_QUERY", "size must be between 1 and 100")
-        decodeCursor(cursor)
-        return mapOf("items" to emptyList<Any>(), "nextCursor" to null)
+        val ownerId = userId(request)
+        if (size !in 1..100 || status !in setOf("all", "unlocked", "locked", "equipped")) {
+            throw ApiException(HttpStatus.BAD_REQUEST, "INVALID_QUERY", "Invalid size or status")
+        }
+        val offset = decodeCursor(cursor)
+        val items = itemDetails(ownerId).filter {
+            when (status) {
+                "unlocked" -> it["unlocked"] == true
+                "locked" -> it["unlocked"] != true
+                "equipped" -> it["equipped"] == true
+                else -> true
+            }
+        }
+        val page = items.drop(offset).take(size)
+        val next = if (offset.toLong() + page.size < items.size) {
+            java.util.Base64.getUrlEncoder().withoutPadding().encodeToString((offset + page.size).toString().toByteArray())
+        } else null
+        return mapOf("items" to page, "nextCursor" to next)
     }
 
     @GetMapping("/users/me/level")
@@ -235,6 +249,20 @@ class ProgressController(
     fun workoutReward(@PathVariable workoutId: String, request: HttpServletRequest): Map<String, Any?> =
         domainStore.get(userId(request), "reward", workoutId, forUpdate = false)?.payload
             ?: throw ApiException(HttpStatus.NOT_FOUND, "REWARD_NOT_FOUND", "Reward not found")
+
+    private fun itemDetails(ownerId: String): List<Map<String, Any?>> =
+        domainStore.list(ownerId, "avatar_item").map { record ->
+            val item = record.payload
+            mapOf(
+                "itemId" to record.id,
+                "name" to (item["name"] ?: record.id),
+                "type" to item["type"],
+                "unlocked" to (item["unlocked"] == true),
+                "equipped" to (item["unlocked"] == true && item["equipped"] == true),
+                "assetKey" to item["assetKey"],
+                "description" to item["description"],
+            )
+        }.sortedBy { it["itemId"].toString() }
 
     private fun growthValue(userId: String): Int = minOf(
         100,

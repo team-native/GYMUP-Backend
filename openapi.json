@@ -2,13 +2,13 @@
   "openapi": "3.1.0",
   "info": {
     "title": "GymUp Backend API",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "GymUp API 명세를 옮긴 계약 초안입니다. 원본의 요청·응답 형태를 x-source-* 확장 필드로 보존했습니다."
   },
   "servers": [
     {
-      "description": "로컬 개발",
-      "url": "http://localhost:8080"
+      "url": "https://gymup-dev.https.gsmsv.site",
+      "description": "개발·스테이징 검증 서버 (development)"
     }
   ],
   "security": [
@@ -23,6 +23,370 @@
         "type": "http",
         "scheme": "bearer"
       }
+    },
+    "schemas": {
+      "Credentials": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "minLength": 12,
+            "maxLength": 128,
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "RefreshRequest": {
+        "type": "object",
+        "properties": {
+          "refreshToken": {
+            "type": "string",
+            "minLength": 40,
+            "maxLength": 128,
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "refreshToken"
+        ]
+      },
+      "TokenPair": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string"
+          },
+          "accessToken": {
+            "type": "string"
+          },
+          "refreshToken": {
+            "type": "string"
+          },
+          "tokenType": {
+            "type": "string",
+            "const": "Bearer"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "refreshExpiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "userId",
+          "accessToken",
+          "refreshToken",
+          "tokenType",
+          "expiresAt",
+          "refreshExpiresAt"
+        ]
+      },
+      "ApiError": {
+        "type": "object",
+        "properties": {
+          "detail": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "detail"
+        ],
+        "examples": [
+          {
+            "detail": {
+              "code": "INVALID_CREDENTIALS",
+              "message": "Email or password is incorrect"
+            }
+          },
+          {
+            "detail": {
+              "code": "UNAUTHORIZED",
+              "message": "Bearer token is invalid or expired"
+            }
+          },
+          {
+            "detail": {
+              "code": "INVALID_REFRESH_TOKEN",
+              "message": "Refresh token is invalid, expired or reused"
+            }
+          }
+        ]
+      },
+      "Playlist": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string"
+          },
+          "playlistId": {
+            "type": "string"
+          },
+          "playlistName": {
+            "type": "string"
+          },
+          "externalUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "playlistId",
+          "playlistName",
+          "externalUrl"
+        ]
+      },
+      "PhotoJob": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "type": "string"
+          },
+          "photoId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PROCESSING",
+              "COMPLETED",
+              "FAILED"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "completedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "photoId": {
+                    "type": "string"
+                  },
+                  "downloadUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "expiresAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "photoId",
+                  "downloadUrl",
+                  "expiresAt"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "jobId",
+          "photoId",
+          "status",
+          "error",
+          "completedAt",
+          "result"
+        ]
+      },
+      "TimedSetRequest": {
+        "type": "object",
+        "properties": {
+          "exerciseId": {
+            "type": "string"
+          },
+          "setIndex": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0
+          },
+          "reps": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "durationSeconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "exerciseId",
+          "setIndex"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "weight",
+              "reps"
+            ],
+            "properties": {
+              "reps": {
+                "minimum": 1
+              }
+            }
+          },
+          {
+            "required": [
+              "durationSeconds"
+            ]
+          }
+        ]
+      },
+      "AvatarItem": {
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unlocked": {
+            "type": "boolean"
+          },
+          "equipped": {
+            "type": "boolean"
+          },
+          "assetKey": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "itemId",
+          "name",
+          "type",
+          "unlocked",
+          "equipped",
+          "assetKey",
+          "description"
+        ]
+      },
+      "SetRecord": {
+        "type": "object",
+        "required": [
+          "setId",
+          "exerciseId",
+          "setIndex",
+          "weight",
+          "reps",
+          "durationSeconds",
+          "pr"
+        ],
+        "properties": {
+          "setId": {
+            "type": "string"
+          },
+          "workoutId": {
+            "type": "string"
+          },
+          "exerciseId": {
+            "type": "string"
+          },
+          "exerciseName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "setIndex": {
+            "type": "integer"
+          },
+          "weight": {
+            "type": "number"
+          },
+          "reps": {
+            "type": "integer"
+          },
+          "durationSeconds": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "pr": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "nextAction": {
+            "type": "string"
+          },
+          "rest": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        }
+      }
     }
   },
   "paths": {
@@ -33,7 +397,7 @@
         ],
         "summary": "최초 사용자 설정 저장",
         "description": "운동 경험·운동 목적·주간 운동 횟수를 저장하고 초기 사용자 프로필을 완성한다.",
-        "operationId": "auth",
+        "operationId": "put_api_v1_users_me_onboarding",
         "parameters": [],
         "responses": {
           "200": {
@@ -51,13 +415,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "VALIDATION_ERROR"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -67,13 +425,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -83,13 +435,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "ALREADY_COMPLETED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -125,7 +471,7 @@
         ],
         "summary": "기본 휴식시간 설정",
         "description": "운동별 설정이 없을 때 사용할 기본 휴식시간을 저장한다.",
-        "operationId": "settings",
+        "operationId": "patch_api_v1_users_me_settings_rest_time",
         "parameters": [],
         "responses": {
           "200": {
@@ -143,13 +489,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "OUT_OF_RANGE"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -159,13 +499,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -201,7 +535,7 @@
         ],
         "summary": "루틴 플레이리스트 연결",
         "description": "루틴에 Apple Music 또는 Spotify 플레이리스트 참조를 연결한다.",
-        "operationId": "playlist",
+        "operationId": "put_api_v1_routines_routineId_playlist",
         "parameters": [
           {
             "in": "path",
@@ -228,13 +562,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "INVALID_PROVIDER"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -244,13 +572,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -260,13 +582,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "FORBIDDEN"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -276,13 +592,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "ROUTINE_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -309,6 +619,114 @@
         "x-source-request": "Path: routineId · Body: {provider,playlistId,playlistName,externalUrl}",
         "x-source-response": "{routineId,playlist:{provider,playlistId,playlistName,externalUrl},updatedAt}",
         "x-priority": "원본 PLAYLIST-001 · P2 · V2 · 외부 재생은 클라이언트"
+      },
+      "get": {
+        "operationId": "get_api_v1_routines_routineId_playlist",
+        "summary": "getRoutinePlaylist",
+        "tags": [
+          "IOS_RELEASE"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "routineId": {
+                      "type": "string"
+                    },
+                    "playlist": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/Playlist"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "routineId",
+                    "playlist",
+                    "updatedAt"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "routineId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
       }
     },
     "/api/v1/photos": {
@@ -318,7 +736,7 @@
         ],
         "summary": "Progress Album 조회",
         "description": "과거 Progress Shot을 날짜순으로 조회해 비교 화면에 제공한다.",
-        "operationId": "photo-progress-album",
+        "operationId": "get_api_v1_photos",
         "parameters": [
           {
             "in": "query",
@@ -377,13 +795,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "INVALID_QUERY"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -393,13 +805,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -423,7 +829,7 @@
         ],
         "summary": "사진 다운로드 URL 조회",
         "description": "편집 완료 사진을 기기에 저장할 수 있는 단기 다운로드 URL을 발급한다.",
-        "operationId": "photo-url",
+        "operationId": "get_api_v1_photos_photoId_download_url",
         "parameters": [
           {
             "in": "path",
@@ -450,13 +856,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -466,13 +866,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "FORBIDDEN"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -482,13 +876,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "PHOTO_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -498,13 +886,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "PHOTO_NOT_READY"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -528,7 +910,7 @@
         ],
         "summary": "Workout Stamp 합성",
         "description": "루틴·운동시간·세트·Growth·XP를 선택한 레이아웃으로 사진에 합성한다.",
-        "operationId": "photo-workout-stamp",
+        "operationId": "post_api_v1_photos_photoId_stamps",
         "parameters": [
           {
             "in": "path",
@@ -555,13 +937,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "INVALID_LAYOUT"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -571,13 +947,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -587,13 +957,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "FORBIDDEN"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -603,13 +967,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "PHOTO_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -619,13 +977,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "PROCESSING"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -661,7 +1013,7 @@
         ],
         "summary": "사진 필터 적용",
         "description": "Natural·Pump·Definition·Mirror 톤 보정 프리셋을 적용한다.",
-        "operationId": "photo",
+        "operationId": "post_api_v1_photos_photoId_filters",
         "parameters": [
           {
             "in": "path",
@@ -688,13 +1040,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "INVALID_FILTER"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -704,13 +1050,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -720,13 +1060,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "FORBIDDEN"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -736,13 +1070,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "PHOTO_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -752,13 +1080,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "PROCESSING"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -794,7 +1116,7 @@
         ],
         "summary": "오운완 사진 업로드 준비",
         "description": "완료된 운동에 연결할 Progress Shot 메타데이터와 업로드 URL을 생성한다.",
-        "operationId": "photo",
+        "operationId": "post_api_v1_workouts_workoutId_photos",
         "parameters": [
           {
             "in": "path",
@@ -821,13 +1143,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "INVALID_FILE"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -837,13 +1153,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -853,13 +1163,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "FORBIDDEN"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -869,13 +1173,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "WORKOUT_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -885,13 +1183,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "FILE_TOO_LARGE"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -927,7 +1219,7 @@
         ],
         "summary": "운동 성장 통계 조회",
         "description": "기간별 Weight·Estimated 1RM·Volume 추이를 조회한다.",
-        "operationId": "history",
+        "operationId": "get_api_v1_statistics_exercises_exerciseId",
         "parameters": [
           {
             "in": "path",
@@ -986,13 +1278,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "INVALID_QUERY"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1002,13 +1288,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1018,13 +1298,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "EXERCISE_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1048,7 +1322,7 @@
         ],
         "summary": "운동 기록 상세 조회",
         "description": "선택한 세션의 Exercise·Set·Reps·Weight·PR 상세를 조회한다.",
-        "operationId": "history",
+        "operationId": "get_api_v1_workouts_workoutId",
         "parameters": [
           {
             "in": "path",
@@ -1075,13 +1349,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1091,13 +1359,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "FORBIDDEN"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1107,13 +1369,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "WORKOUT_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1137,7 +1393,7 @@
         ],
         "summary": "운동 기록 목록 조회",
         "description": "과거 Workout Session을 최신순 커서 페이지네이션으로 조회한다.",
-        "operationId": "history",
+        "operationId": "get_api_v1_workouts",
         "parameters": [
           {
             "in": "query",
@@ -1196,13 +1452,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "INVALID_QUERY"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1212,13 +1462,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1240,7 +1484,7 @@
         ],
         "summary": "운동 세션 시작",
         "description": "선택한 루틴의 스냅샷으로 Workout Session을 생성하고 시작한다.",
-        "operationId": "workout",
+        "operationId": "post_api_v1_workouts",
         "parameters": [],
         "responses": {
           "201": {
@@ -1258,13 +1502,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "EMPTY_ROUTINE"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1274,13 +1512,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1290,13 +1522,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "FORBIDDEN"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1306,13 +1532,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "ROUTINE_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1322,13 +1542,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "ACTIVE_WORKOUT_EXISTS"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1364,7 +1578,7 @@
         ],
         "summary": "진행 중인 운동 세션 복구",
         "description": "인증된 사용자의 활성 세션 상태를 반환해 기존 workoutId와 version으로 운동을 이어간다.",
-        "operationId": "activeWorkout",
+        "operationId": "get_api_v1_workouts_active",
         "parameters": [],
         "responses": {
           "200": {
@@ -1382,13 +1596,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1398,13 +1606,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "ACTIVE_WORKOUT_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1427,8 +1629,8 @@
           "REWARD"
         ],
         "summary": "운동 결과 요약 조회",
-        "description": "완료 운동의 시간·세트·볼륨·PR·Growth·XP와 후속 보상을 조회한다. avatarGrowth 누적에는 기록 세트가 있는 완료 운동만 반영한다.",
-        "operationId": "reward",
+        "description": "완료 운동의 시간·세트·볼륨·PR·Growth·XP와 후속 보상을 조회한다.",
+        "operationId": "get_api_v1_workouts_workoutId_summary",
         "parameters": [
           {
             "in": "path",
@@ -1455,13 +1657,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1471,13 +1667,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "FORBIDDEN"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1487,13 +1677,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "SUMMARY_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1516,8 +1700,8 @@
           "REWARD"
         ],
         "summary": "운동 세션 완료",
-        "description": "계획 세트를 모두 채우지 않아도 기록된 세트만 집계해 세션을 완료한다. 기록 세트가 있으면 XP는 세트당 10에 완료 보너스 50을 더하고 Growth는 10을 지급한다. 기록 세트가 없으면 세션은 저장하지만 totalSets·volume·XP·Growth는 0으로 처리하며, duration은 실제 경과 시간을 유지한다. expectedVersion이 현재 버전과 다르면 충돌을 반환한다.",
-        "operationId": "reward",
+        "description": "마지막 세트 완료 후 종료 시각·볼륨·PR·XP·Growth를 확정한다.",
+        "operationId": "post_api_v1_workouts_workoutId_complete",
         "parameters": [
           {
             "in": "path",
@@ -1544,13 +1728,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "VALIDATION_ERROR"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1560,13 +1738,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1576,13 +1748,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "FORBIDDEN"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1592,13 +1758,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "WORKOUT_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1608,13 +1768,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "WORKOUT_VERSION_CONFLICT"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1650,7 +1804,7 @@
         ],
         "summary": "원판 조합 계산",
         "description": "목표 총중량과 바 중량·사용 가능 원판으로 양쪽 원판 조합을 계산한다.",
-        "operationId": "rest",
+        "operationId": "post_api_v1_tools_plate_calculator",
         "parameters": [],
         "responses": {
           "200": {
@@ -1668,13 +1822,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "INVALID_WEIGHT"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1684,13 +1832,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "COMBINATION_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1726,7 +1868,7 @@
         ],
         "summary": "다음 세트 조회",
         "description": "휴식 중 표시할 다음 Exercise·중량·횟수·세트 번호를 조회한다.",
-        "operationId": "rest",
+        "operationId": "get_api_v1_workouts_workoutId_next_set",
         "parameters": [
           {
             "in": "path",
@@ -1753,13 +1895,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1769,13 +1905,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "WORKOUT_OR_NEXT_SET_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1799,7 +1929,7 @@
         ],
         "summary": "현재 휴식 상태 조회",
         "description": "휴식 종료 시각·남은 시간·알림 기준을 조회한다.",
-        "operationId": "rest",
+        "operationId": "get_api_v1_workouts_workoutId_rests_current",
         "parameters": [
           {
             "in": "path",
@@ -1826,13 +1956,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1842,13 +1966,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "ACTIVE_REST_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1872,7 +1990,7 @@
         ],
         "summary": "휴식 건너뛰기",
         "description": "진행 중인 휴식을 종료하고 다음 세트 준비 상태로 전환한다.",
-        "operationId": "rest",
+        "operationId": "post_api_v1_workouts_workoutId_rests_current_skip",
         "parameters": [
           {
             "in": "path",
@@ -1899,13 +2017,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1915,13 +2027,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "ACTIVE_REST_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1931,13 +2037,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "INVALID_WORKOUT_STATE"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -1961,7 +2061,7 @@
         ],
         "summary": "휴식시간 연장",
         "description": "진행 중인 휴식시간을 15초 연장한다.",
-        "operationId": "rest",
+        "operationId": "patch_api_v1_workouts_workoutId_rests_current_extend",
         "parameters": [
           {
             "in": "path",
@@ -1988,13 +2088,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "MAX_REST_EXCEEDED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2004,13 +2098,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2020,13 +2108,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "ACTIVE_REST_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2062,7 +2144,7 @@
         ],
         "summary": "휴식 타이머 시작",
         "description": "세트 완료 직후 운동별 또는 기본 휴식시간으로 타이머 상태를 생성한다.",
-        "operationId": "rest",
+        "operationId": "post_api_v1_workouts_workoutId_rests",
         "parameters": [
           {
             "in": "path",
@@ -2089,13 +2171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "INVALID_DURATION"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2105,13 +2181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2121,13 +2191,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "FORBIDDEN"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2137,13 +2201,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "WORKOUT_OR_SET_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2153,13 +2211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "REST_ALREADY_ACTIVE"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2195,7 +2247,7 @@
         ],
         "summary": "최초 운동 여부 조회",
         "description": "사용자의 해당 Exercise 수행 이력 존재 여부를 조회한다.",
-        "operationId": "guide",
+        "operationId": "get_api_v1_exercises_exerciseId_first_time_status",
         "parameters": [
           {
             "in": "path",
@@ -2222,13 +2274,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2238,13 +2284,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "EXERCISE_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2268,7 +2308,7 @@
         ],
         "summary": "운동 자세 가이드 조회",
         "description": "짧은 동작 미디어·주요 자극 부위·핵심 자세·흔한 실수를 조회한다.",
-        "operationId": "guide",
+        "operationId": "get_api_v1_exercises_exerciseId_guide",
         "parameters": [
           {
             "in": "path",
@@ -2295,13 +2335,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2311,13 +2345,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "GUIDE_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2341,7 +2369,7 @@
         ],
         "summary": "다음 운동으로 이동",
         "description": "현재 운동 완료를 검증하고 다음 운동 또는 종료 상태로 전환한다.",
-        "operationId": "workout",
+        "operationId": "patch_api_v1_workouts_workoutId_current_exercise",
         "parameters": [
           {
             "in": "path",
@@ -2368,13 +2396,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "SETS_INCOMPLETE"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2384,13 +2406,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2400,13 +2416,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "FORBIDDEN"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2416,13 +2426,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "WORKOUT_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2432,13 +2436,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "INVALID_STATE"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2474,7 +2472,7 @@
         ],
         "summary": "운동별 이전 기록 조회",
         "description": "해당 운동의 가장 최근 완료 세션 기록을 조회한다.",
-        "operationId": "workout",
+        "operationId": "get_api_v1_exercises_exerciseId_previous_record",
         "parameters": [
           {
             "in": "path",
@@ -2509,13 +2507,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2525,13 +2517,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "EXERCISE_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2554,8 +2540,8 @@
           "WORKOUT"
         ],
         "summary": "운동 세트 기록",
-        "description": "현재 운동의 중량·횟수·세트 번호·수행 시각을 기록한다.",
-        "operationId": "workout",
+        "description": "기존 weight/reps 요청 호환. 시간 운동은 durationSeconds(초)를 추가하고 weight/reps 생략 가능(0 저장). 응답과 저장된 sets에도 durationSeconds가 포함된다. 시간 운동은 중량 PR 대상에서 제외.",
+        "operationId": "post_api_v1_workouts_workoutId_sets",
         "parameters": [
           {
             "in": "path",
@@ -2579,8 +2565,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "type": "object"
+                  "$ref": "#/components/schemas/SetRecord"
                 }
               }
             },
@@ -2590,13 +2575,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "INVALID_SET"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2606,13 +2585,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2622,13 +2595,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "FORBIDDEN"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2638,13 +2605,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "WORKOUT_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2654,13 +2615,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "DUPLICATE_SET"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2671,9 +2626,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "description": "요청 본문. 원본 형태: {exerciseId,setIndex,weight,reps,completedAt}",
-                "type": "object",
-                "additionalProperties": true
+                "$ref": "#/components/schemas/TimedSetRequest"
               }
             }
           },
@@ -2696,7 +2649,7 @@
         ],
         "summary": "루틴 운동 순서 변경",
         "description": "Drag & Drop 결과에 맞춰 루틴 운동 순서를 원자적으로 재정렬한다.",
-        "operationId": "routine",
+        "operationId": "put_api_v1_routines_routineId_exercises_order",
         "parameters": [
           {
             "in": "path",
@@ -2723,13 +2676,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "INVALID_ORDER"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2739,13 +2686,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2755,13 +2696,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "FORBIDDEN"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2771,13 +2706,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "ROUTINE_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2787,13 +2716,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "ROUTINE_IN_USE"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2829,7 +2752,7 @@
         ],
         "summary": "루틴 운동 구성 수정",
         "description": "루틴의 Exercise를 추가·수정·삭제한다.",
-        "operationId": "routine",
+        "operationId": "patch_api_v1_routines_routineId_exercises",
         "parameters": [
           {
             "in": "path",
@@ -2856,13 +2779,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "EMPTY_ROUTINE"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2872,13 +2789,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2888,13 +2799,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "FORBIDDEN"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2904,13 +2809,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "ROUTINE_OR_EXERCISE_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2920,13 +2819,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "ROUTINE_IN_USE"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2962,7 +2855,7 @@
         ],
         "summary": "루틴 생성",
         "description": "루틴명과 운동별 세트·횟수·중량·휴식시간을 저장한다.",
-        "operationId": "routine",
+        "operationId": "post_api_v1_routines",
         "parameters": [],
         "responses": {
           "201": {
@@ -2980,13 +2873,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "VALIDATION_ERROR"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -2996,13 +2883,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3012,13 +2893,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "EXERCISE_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3054,7 +2929,7 @@
         ],
         "summary": "레벨 정보 조회",
         "description": "현재 레벨·누적 XP·다음 레벨 요구 XP와 최근 레벨업 여부를 조회한다.",
-        "operationId": "reward",
+        "operationId": "get_api_v1_users_me_level",
         "parameters": [],
         "responses": {
           "200": {
@@ -3072,13 +2947,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3102,7 +2971,7 @@
         ],
         "summary": "운동 보상 조회",
         "description": "운동 완료로 계산된 XP와 Growth 보상 내역을 조회한다.",
-        "operationId": "reward",
+        "operationId": "get_api_v1_rewards_workouts_workoutId",
         "parameters": [
           {
             "in": "path",
@@ -3129,13 +2998,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3145,13 +3008,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "FORBIDDEN"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3161,13 +3018,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "REWARD_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3190,57 +3041,75 @@
           "AVATAR"
         ],
         "summary": "아바타 아이템 목록 조회",
-        "description": "운동 횟수·스트릭·목표 달성으로 해금된 아바타 아이템을 조회한다.",
-        "operationId": "avatar",
+        "description": "사용자별 저장된 아이템 목록. 카탈로그 미등록 시 빈 배열. name 미등록 시 itemId 표시. equipped는 unlocked 항목에만 true.",
+        "operationId": "get_api_v1_avatar_items",
         "parameters": [
           {
             "in": "query",
+            "name": "status",
             "schema": {
-              "type": "string"
-            },
-            "name": "status(unlocked|locked|all)",
-            "required": true
+              "type": "string",
+              "enum": [
+                "all",
+                "unlocked",
+                "locked",
+                "equipped"
+              ],
+              "default": "all"
+            }
           },
           {
             "in": "query",
-            "schema": {
-              "type": "string"
-            },
             "name": "cursor",
-            "required": true
+            "schema": {
+              "type": "string"
+            }
           },
           {
             "in": "query",
-            "schema": {
-              "type": "string"
-            },
             "name": "size",
-            "required": true
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
           }
         ],
         "responses": {
           "200": {
+            "description": "Success",
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "type": "object"
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AvatarItem"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "nextCursor"
+                  ]
                 }
               }
-            },
-            "description": "성공: {items:[{itemId,name,type,unlocked,unlockCondition,equipped}], nextCursor}"
+            }
           },
           "400": {
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "INVALID_QUERY"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3250,13 +3119,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3280,7 +3143,7 @@
         ],
         "summary": "아바타 성장 단계 조회",
         "description": "Growth 구간에 따른 Beginner~Peak Form 단계와 모델 파라미터를 조회한다.",
-        "operationId": "avatar",
+        "operationId": "get_api_v1_avatar_growth_stage",
         "parameters": [],
         "responses": {
           "200": {
@@ -3298,13 +3161,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3314,13 +3171,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "AVATAR_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3344,7 +3195,7 @@
         ],
         "summary": "현재 아바타 조회",
         "description": "사용자의 Level·Growth·Stage와 표시할 3D 아바타 상태를 조회한다.",
-        "operationId": "avatar",
+        "operationId": "get_api_v1_avatar",
         "parameters": [],
         "responses": {
           "200": {
@@ -3362,13 +3213,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3378,13 +3223,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "AVATAR_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3408,7 +3247,7 @@
         ],
         "summary": "주간 스트릭 조회",
         "description": "연속 주간 목표 달성 횟수와 최근 달성 상태를 조회한다.",
-        "operationId": "goal",
+        "operationId": "get_api_v1_streaks_weekly",
         "parameters": [],
         "responses": {
           "200": {
@@ -3426,13 +3265,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3456,7 +3289,7 @@
         ],
         "summary": "주간 목표 조회",
         "description": "현재 주의 목표 운동 횟수와 완료 횟수를 조회한다.",
-        "operationId": "goal",
+        "operationId": "get_api_v1_goals_weekly_current",
         "parameters": [
           {
             "in": "query",
@@ -3483,13 +3316,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "INVALID_TIMEZONE"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3499,13 +3326,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3515,13 +3336,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "WEEKLY_GOAL_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3545,7 +3360,7 @@
         ],
         "summary": "운동 목표 완료 처리",
         "description": "Growth 100 도달 목표를 완료하고 Peak Form·보상·이력을 확정한다.",
-        "operationId": "goal",
+        "operationId": "post_api_v1_goals_goalId_complete",
         "parameters": [
           {
             "in": "path",
@@ -3572,13 +3387,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "GROWTH_NOT_REACHED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3588,13 +3397,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3604,13 +3407,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "FORBIDDEN"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3620,13 +3417,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "GOAL_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3636,13 +3427,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "ALREADY_COMPLETED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3678,7 +3463,7 @@
         ],
         "summary": "현재 목표 진행도 조회",
         "description": "완료 운동·주간 목표·루틴 완료율·PR을 반영한 현재 Growth를 조회한다.",
-        "operationId": "goal",
+        "operationId": "get_api_v1_goals_active_progress",
         "parameters": [],
         "responses": {
           "200": {
@@ -3696,13 +3481,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3712,13 +3491,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "ACTIVE_GOAL_NOT_FOUND"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3742,7 +3515,7 @@
         ],
         "summary": "운동 목표 생성",
         "description": "아바타 Growth의 기준이 되는 활성 운동 목표와 첫 Weekly Goal을 생성한다.",
-        "operationId": "goal",
+        "operationId": "post_api_v1_goals",
         "parameters": [],
         "responses": {
           "201": {
@@ -3760,13 +3533,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "INVALID_GOAL"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3776,13 +3543,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "UNAUTHORIZED"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3792,13 +3553,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "ACTIVE_GOAL_EXISTS"
-                    }
-                  },
-                  "type": "object"
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             },
@@ -3825,6 +3580,480 @@
         "x-source-request": "Body: {goalType, startDate, endDate, weeklyWorkoutTarget}",
         "x-source-response": "{goalId, status, growth:0, weeklyGoal}",
         "x-priority": "원본 GOAL-001 · P0 · MVP"
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "operationId": "post_api_v1_auth_register",
+        "summary": "auth_register",
+        "tags": [
+          "AUTH"
+        ],
+        "security": [],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenPair"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "post_api_v1_auth_login",
+        "summary": "auth_login",
+        "tags": [
+          "AUTH"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenPair"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "post_api_v1_auth_refresh",
+        "summary": "auth_refresh",
+        "tags": [
+          "AUTH"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenPair"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshRequest"
+              }
+            }
+          }
+        },
+        "description": "Access token 15분, refresh session 30일(고정 만료). 갱신은 refresh token을 교체하며 재사용 시 세션 전체를 폐기한다. 갱신 요청은 클라이언트에서 직렬화한다."
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "post_api_v1_auth_logout",
+        "summary": "auth_logout",
+        "tags": [
+          "AUTH"
+        ],
+        "security": [],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshRequest"
+              }
+            }
+          }
+        },
+        "description": "refreshToken이 속한 세션을 즉시 폐기한다. 해당 세션의 access/refresh token 모두 무효화. 반복 호출은 204."
+      }
+    },
+    "/api/v1/photos/jobs/{jobId}": {
+      "get": {
+        "operationId": "get_api_v1_photos_jobs_jobId",
+        "summary": "getPhotoJob",
+        "tags": [
+          "IOS_RELEASE"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhotoJob"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "jobId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "편집 접수 뒤 이 경로를 polling한다. COMPLETED이면 result.downloadUrl로 결과를 다운로드한다. FAILED는 error 코드로 처리한다. 다른 소유자의 jobId는 404."
+      }
+    },
+    "/api/v1/auth/dev-token": {
+      "post": {
+        "operationId": "post_api_v1_auth_dev_token",
+        "summary": "개발 환경 전용 토큰 발급",
+        "description": "development에서만 제공. production은 404. Release 로그인용으로 사용하지 않는다.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "userId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "개발 토큰",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "accessToken",
+                    "tokenType",
+                    "expiresAt"
+                  ],
+                  "properties": {
+                    "accessToken": {
+                      "type": "string"
+                    },
+                    "tokenType": {
+                      "type": "string"
+                    },
+                    "expiresAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "운영 환경 비활성화",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

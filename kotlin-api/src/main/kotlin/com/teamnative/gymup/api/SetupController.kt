@@ -5,6 +5,7 @@ import com.teamnative.gymup.db.DomainRecord
 import com.teamnative.gymup.db.DomainStore
 import jakarta.servlet.http.HttpServletRequest
 import org.springframework.http.HttpStatus
+import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PatchMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
@@ -156,6 +157,12 @@ class SetupController(
         }
         domainStore.save(userId, "routine", payload, routineId)
         return mapOf("routineId" to routineId, "orderedExercises" to ordered, "updatedAt" to updatedAt)
+    }
+
+    @GetMapping("/routines/{routineId}/playlist")
+    fun getPlaylist(@PathVariable routineId: String, request: HttpServletRequest): Map<String, Any?> {
+        val routine = ownedRoutine(userId(request), routineId)
+        return mapOf("routineId" to routineId, "playlist" to routine.payload["playlist"], "updatedAt" to routine.updatedAt.toString())
     }
 
     @PutMapping("/routines/{routineId}/playlist")

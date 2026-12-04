@@ -102,7 +102,15 @@ class WorkoutController(
         if (payload["status"] != "IN_PROGRESS") {
             throw ApiException(HttpStatus.CONFLICT, "INVALID_STATE", "Workout is not active")
         }
-        required(body, "exerciseId", "setIndex", "weight", "reps")
+        required(body, "exerciseId", "setIndex")
+        val duration = body["durationSeconds"]?.let {
+            val value = (it as? Number)?.toDouble()
+            if (value == null || !value.isFinite() || value % 1.0 != 0.0 || value !in 1.0..86400.0) {
+                throw ApiException(HttpStatus.BAD_REQUEST, "INVALID_SET", "durationSeconds must be an integer between 1 and 86400")
+            }
+            value.toInt()
+        }
+        if (duration == null) required(body, "weight", "reps")
         val exercises = payload.objectList("routine", "exercises")
         val index = payload.int("currentExerciseIndex")
         if (index !in exercises.indices) {
@@ -121,16 +129,17 @@ class WorkoutController(
         if (sets.any { it["exerciseId"].toString() == exerciseId && it.int("setIndex") == setIndex }) {
             throw ApiException(HttpStatus.CONFLICT, "DUPLICATE_SET", "This set has already been recorded")
         }
-        val weight = body.double("weight")
+        val weight = if (duration != null && body["weight"] == null) 0.0 else body.double("weight")
         val reps = body.int("reps")
-        if (weight < 0 || reps < 1) {
+        if (!weight.isFinite() || weight < 0 || reps < 0 || (duration == null && reps < 1)) {
             throw ApiException(HttpStatus.BAD_REQUEST, "INVALID_SET", "weight must be non-negative and reps must be positive")
         }
 
         val previous = previousRecord(userId, exerciseId)
-        val isPr = previous == null || weight * reps > previous.double("weight") * previous.int("reps")
+        val isPr = duration == null && (previous == null || weight * reps > previous.double("weight") * previous.int("reps"))
         val item = mapOf(
             "setId" to UUID.randomUUID().toString(),
+            "durationSeconds" to duration,
             "exerciseId" to exerciseId,
             "exerciseName" to (planned["name"] ?: planned["exerciseName"] ?: "Exercise"),
             "setIndex" to setIndex,

@@ -250,6 +250,7 @@ class PhotoController(
             "status" to if (status == "QUEUED" || status == "PROCESSING") "PROCESSING" else status,
             "error" to job.payload["error"],
             "completedAt" to job.payload["completedAt"],
+            "result" to if (status == "COMPLETED") downloadUrl(job.payload["photoId"].toString(), request) else null,
         )
     }
 

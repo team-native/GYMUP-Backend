@@ -22,14 +22,17 @@ data class IssuedToken(
 class JwtService(
     @Value("\${gymup.jwt.secret}") private val secret: String,
     private val objectMapper: ObjectMapper,
+    private val jdbc: org.springframework.jdbc.core.JdbcTemplate,
+    @Value("\${gymup.environment:production}") private val environment: String,
 ) {
-    fun issue(userId: String): IssuedToken {
+    fun issue(userId: String, sessionId: String? = null): IssuedToken {
         val issuedAt = Instant.now()
         val expiresAt = issuedAt.plusSeconds(TOKEN_TTL_SECONDS)
         val header = encodeJson(mapOf("alg" to "HS256", "typ" to "JWT"))
         val payload = encodeJson(
             mapOf(
                 "sub" to userId,
+                "sid" to sessionId,
                 "iat" to issuedAt.epochSecond,
                 "exp" to expiresAt.epochSecond,
             ),
@@ -63,6 +66,16 @@ class JwtService(
             val now = Instant.now().epochSecond
             if (expiration <= now || issuedAt > now) return null
 
+            val sessionId = claims.path("sid").takeIf { it.isTextual }?.asText()
+            if (sessionId == null) {
+                if (environment != "development") return null
+            } else {
+                val active = jdbc.queryForObject(
+                    "SELECT count(*) FROM auth_sessions WHERE id = ? AND user_id = ? AND NOT revoked AND expires_at > now()",
+                    Int::class.java, sessionId, subject,
+                ) ?: 0
+                if (active != 1) return null
+            }
             subject
         } catch (_: Exception) {
             null
@@ -81,6 +94,6 @@ class JwtService(
     }
 
     private companion object {
-        const val TOKEN_TTL_SECONDS = 12 * 60 * 60L
+        const val TOKEN_TTL_SECONDS = 15 * 60L
     }
 }

@@ -86,6 +86,7 @@ class WorkoutSet(Base):
     weight: Mapped[float] = mapped_column(Float, nullable=False)
     reps: Mapped[int] = mapped_column(Integer, nullable=False)
     completed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    duration_seconds: Mapped[int | None] = mapped_column(Integer)
     is_pr: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     __table_args__ = (
         ForeignKeyConstraint(["owner_id", "workout_id"], ["workouts.owner_id", "workouts.id"], ondelete="CASCADE"),
