@@ -221,11 +221,11 @@ class DomainStore(
         sets(payload).forEach { set ->
             jdbcTemplate.update(
                 """INSERT INTO workout_sets
-                   (set_id, owner_id, workout_id, exercise_id, exercise_name, set_index, weight, reps, completed_at, is_pr)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?::timestamptz, ?)""".trimIndent(),
+                   (set_id, owner_id, workout_id, exercise_id, exercise_name, set_index, weight, reps, completed_at, is_pr, duration_seconds)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?::timestamptz, ?, ?)""".trimIndent(),
                 set.requiredString("setId"), ownerId, id, set.requiredString("exerciseId"), set["exerciseName"],
                 set.number("setIndex").toInt(), set.number("weight"), set.number("reps").toInt(),
-                set["completedAt"], set["pr"] ?: false,
+                set["completedAt"], set["pr"] ?: false, set["durationSeconds"],
             )
         }
     }
@@ -307,7 +307,7 @@ class DomainStore(
                     "SELECT * FROM workout_sets WHERE owner_id = ? AND workout_id = ? ORDER BY completed_at, set_index",
                     ownerId, id,
                 ).map { set ->
-                    mapOf("setId" to set["set_id"], "exerciseId" to set["exercise_id"], "exerciseName" to set["exercise_name"], "setIndex" to set["set_index"], "weight" to set["weight"], "reps" to set["reps"], "completedAt" to set.instant("completed_at").toString(), "pr" to set["is_pr"])
+                    mapOf("setId" to set["set_id"], "exerciseId" to set["exercise_id"], "exerciseName" to set["exercise_name"], "setIndex" to set["set_index"], "weight" to set["weight"], "reps" to set["reps"], "completedAt" to set.instant("completed_at").toString(), "pr" to set["is_pr"], "durationSeconds" to set["duration_seconds"])
                 }
                 payload["sets"] = sets
                 payload["prs"] = sets.filter { it["pr"] == true }.map { mapOf("exerciseId" to it["exerciseId"], "weight" to it["weight"], "reps" to it["reps"]) }
