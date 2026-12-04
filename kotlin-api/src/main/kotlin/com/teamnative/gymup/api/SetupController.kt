@@ -158,6 +158,12 @@ class SetupController(
         return mapOf("routineId" to routineId, "orderedExercises" to ordered, "updatedAt" to updatedAt)
     }
 
+    @GetMapping("/routines/{routineId}/playlist")
+    fun getPlaylist(@PathVariable routineId: String, request: HttpServletRequest): Map<String, Any?> {
+        val routine = ownedRoutine(userId(request), routineId)
+        return mapOf("routineId" to routineId, "playlist" to routine.payload["playlist"], "updatedAt" to routine.updatedAt.toString())
+    }
+
     @PutMapping("/routines/{routineId}/playlist")
     @Transactional
     fun setPlaylist(
