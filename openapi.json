@@ -114,6 +114,26 @@
         },
         "required": [
           "detail"
+        ],
+        "examples": [
+          {
+            "detail": {
+              "code": "INVALID_CREDENTIALS",
+              "message": "Email or password is incorrect"
+            }
+          },
+          {
+            "detail": {
+              "code": "UNAUTHORIZED",
+              "message": "Bearer token is invalid or expired"
+            }
+          },
+          {
+            "detail": {
+              "code": "INVALID_REFRESH_TOKEN",
+              "message": "Refresh token is invalid, expired or reused"
+            }
+          }
         ]
       },
       "Playlist": {
