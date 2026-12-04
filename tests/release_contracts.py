@@ -56,8 +56,8 @@ assert saved['pr'] is False
 legacy = call('POST', sets_path, 201, token=TOKEN, json={'exerciseId': 'timer-check', 'setIndex': 2, 'weight': 10, 'reps': 5})
 assert legacy['durationSeconds'] is None
 call('POST', '/workouts/' + workout + '/complete', token=TOKEN, json={'expectedVersion': legacy['version']})
-summary = call('GET', '/workouts/' + workout + '/summary', token=TOKEN)
-assert '45' in str(summary), summary
+detail = call('GET', '/workouts/' + workout, token=TOKEN)
+assert detail['exercises'][0]['sets'][0]['durationSeconds'] == 45, detail
 print('PASS timed sets validation, persisted duration, legacy compatibility')
 
 image = io.BytesIO()
