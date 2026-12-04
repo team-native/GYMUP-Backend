@@ -396,12 +396,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -412,12 +406,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -428,12 +416,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -488,12 +470,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -504,12 +480,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -573,12 +543,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -589,12 +553,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -605,12 +563,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -621,12 +573,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -706,12 +652,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -722,12 +662,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             }
@@ -738,12 +672,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -754,12 +682,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -770,12 +692,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -860,12 +776,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -876,12 +786,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -933,12 +837,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -949,12 +847,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -965,12 +857,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -981,12 +867,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1038,12 +918,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1054,12 +928,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -1070,12 +938,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1086,12 +948,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1102,12 +958,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1171,12 +1021,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1187,12 +1031,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -1203,12 +1041,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1219,12 +1051,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1235,12 +1061,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1304,12 +1124,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1320,12 +1134,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -1336,12 +1144,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1352,12 +1154,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1368,12 +1164,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1469,12 +1259,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1485,12 +1269,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -1501,12 +1279,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1558,12 +1330,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -1574,12 +1340,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1590,12 +1350,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1679,12 +1433,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1695,12 +1443,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -1734,19 +1476,13 @@
                 }
               }
             },
-            "description": "성공: {workoutId,status:IN_PROGRESS,routineSnapshot,currentExercise,startedAt}"
+            "description": "성공: {workoutId,status:IN_PROGRESS,routineSnapshot,currentExercise,startedAt,version}"
           },
           "400": {
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1757,12 +1493,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -1773,12 +1503,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1789,12 +1513,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1805,12 +1523,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1835,8 +1547,60 @@
           }
         ],
         "x-source-request": "Body: {routineId, startedAt, timezone}",
-        "x-source-response": "{workoutId,status:IN_PROGRESS,routineSnapshot,currentExercise,startedAt}",
+        "x-source-response": "{workoutId,status:IN_PROGRESS,routineSnapshot,currentExercise,startedAt,version}",
         "x-priority": "원본 WORKOUT-001 · P0 · MVP"
+      }
+    },
+    "/api/v1/workouts/active": {
+      "get": {
+        "tags": [
+          "WORKOUT"
+        ],
+        "summary": "진행 중인 운동 세션 복구",
+        "description": "인증된 사용자의 활성 세션 상태를 반환해 기존 workoutId와 version으로 운동을 이어간다.",
+        "operationId": "get_api_v1_workouts_active",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "성공: {workoutId,status:IN_PROGRESS,routineSnapshot,currentExerciseIndex,sets,startedAt,version}"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "UNAUTHORIZED"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "ACTIVE_WORKOUT_NOT_FOUND"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-source-request": "Query: 없음",
+        "x-source-response": "{workoutId,status:IN_PROGRESS,routineSnapshot,currentExerciseIndex,sets,startedAt,version}",
+        "x-priority": "Issue #10 · P0 · MVP"
       }
     },
     "/api/v1/workouts/{workoutId}/summary": {
@@ -1874,12 +1638,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -1890,12 +1648,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1906,12 +1658,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -1956,35 +1702,23 @@
                 }
               }
             },
-            "description": "성공: {workoutId,status:COMPLETED,duration,totalSets,volume,prs,xp,growthDelta}"
+            "description": "성공: {workoutId,status:COMPLETED,duration,totalSets,volume,prs,xp,growthDelta}. 부분 완료는 기록 세트만 집계하고, 0세트 완료는 totalSets·volume·xp·growthDelta가 0이다."
           },
           "400": {
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
-            "description": "WORKOUT_INCOMPLETE"
+            "description": "VALIDATION_ERROR: expectedVersion is required"
           },
           "401": {
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -1995,12 +1729,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -2011,12 +1739,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -2027,16 +1749,10 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
-            "description": "ALREADY_COMPLETED"
+            "description": "WORKOUT_VERSION_CONFLICT"
           }
         },
         "requestBody": {
@@ -2058,7 +1774,7 @@
         ],
         "x-source-request": "Path: workoutId · Body: {endedAt,expectedVersion}",
         "x-source-response": "{workoutId,status:COMPLETED,duration,totalSets,volume,prs,xp,growthDelta}",
-        "x-priority": "원본 REWARD-003 · P0 · MVP · 멱등 처리"
+        "x-priority": "원본 REWARD-003 · P0 · MVP · 부분 완료 및 멱등 처리"
       }
     },
     "/api/v1/tools/plate-calculator": {
@@ -2087,12 +1803,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -2103,12 +1813,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -2172,12 +1876,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -2188,12 +1886,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -2245,12 +1937,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -2261,12 +1947,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -2318,12 +1998,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -2334,12 +2008,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -2350,12 +2018,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -2407,12 +2069,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -2423,12 +2079,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -2439,12 +2089,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -2508,12 +2152,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -2524,12 +2162,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -2540,12 +2172,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -2556,12 +2182,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -2572,12 +2192,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -2641,12 +2255,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -2657,12 +2265,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -2714,12 +2316,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -2730,12 +2326,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -2787,12 +2377,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -2803,12 +2387,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -2819,12 +2397,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -2835,12 +2407,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -2851,12 +2417,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -2928,12 +2488,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -2944,12 +2498,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3008,12 +2556,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3024,12 +2566,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -3040,12 +2576,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3056,12 +2586,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3072,12 +2596,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3139,12 +2657,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3155,12 +2667,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -3171,12 +2677,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3187,12 +2687,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3203,12 +2697,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3272,12 +2760,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3288,12 +2770,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -3304,12 +2780,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3320,12 +2790,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3336,12 +2800,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3396,12 +2854,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3412,12 +2864,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -3428,12 +2874,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3488,12 +2928,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -3545,12 +2979,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -3561,12 +2989,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3577,12 +2999,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3674,12 +3090,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3690,12 +3100,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -3738,12 +3142,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -3754,12 +3152,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3802,12 +3194,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -3818,12 +3204,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3866,12 +3246,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -3923,12 +3297,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -3939,12 +3307,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -3955,12 +3317,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -4012,12 +3368,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -4028,12 +3378,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -4044,12 +3388,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -4060,12 +3398,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -4076,12 +3408,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -4136,12 +3462,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -4152,12 +3472,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -4200,12 +3514,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -4216,12 +3524,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             },
@@ -4232,12 +3534,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             },
@@ -4291,12 +3587,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -4307,12 +3597,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             }
@@ -4323,12 +3607,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -4339,12 +3617,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -4355,12 +3627,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -4403,12 +3669,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -4419,12 +3679,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             }
@@ -4435,12 +3689,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -4451,12 +3699,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -4467,12 +3709,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -4515,12 +3751,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -4531,12 +3761,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             }
@@ -4547,12 +3771,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -4563,12 +3781,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -4579,12 +3791,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -4621,12 +3827,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -4637,12 +3837,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             }
@@ -4653,12 +3847,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -4669,12 +3857,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -4685,12 +3867,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -4738,12 +3914,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -4754,12 +3924,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "UNAUTHORIZED",
-                    "message": "Bearer token is invalid or expired"
-                  }
                 }
               }
             }
@@ -4770,12 +3934,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "NOT_FOUND",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -4786,12 +3944,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -4802,12 +3954,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
-                },
-                "example": {
-                  "detail": {
-                    "code": "CONFLICT",
-                    "message": "Request failed"
-                  }
                 }
               }
             }
@@ -4828,7 +3974,7 @@
     },
     "/api/v1/auth/dev-token": {
       "post": {
-        "operationId": "issueDevelopmentToken",
+        "operationId": "post_api_v1_auth_dev_token",
         "summary": "개발 환경 전용 토큰 발급",
         "description": "development에서만 제공. production은 404. Release 로그인용으로 사용하지 않는다.",
         "security": [],

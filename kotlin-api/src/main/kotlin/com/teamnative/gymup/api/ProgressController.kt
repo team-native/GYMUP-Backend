@@ -264,8 +264,18 @@ class ProgressController(
             )
         }.sortedBy { it["itemId"].toString() }
 
-    private fun growthValue(userId: String): Int =
-        minOf(100, domainStore.list(userId, "workout").count { it.payload["status"] == "COMPLETED" } * 10)
+    private fun growthValue(userId: String): Int = minOf(
+        100,
+        domainStore.list(userId, "workout").sumOf { workout ->
+            val payload = workout.payload
+            if (payload["status"] != "COMPLETED") {
+                0
+            } else {
+                (payload["growthDelta"] as? Number)?.toInt()
+                    ?: if ((payload["sets"] as? List<*>)?.isNotEmpty() == true) 10 else 0
+            }
+        },
+    )
 
     private fun growthStage(growth: Int): String = when {
         growth >= 100 -> "Peak Form"
