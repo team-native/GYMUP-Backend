@@ -1,0 +1,30 @@
+# iOS Release 서버 계약 검증 (2026-12-04)
+
+검증 서버: https://gymup-dev.https.gsmsv.site
+검증 데이터: 무작위 example.test 계정과 별도 루틴·운동·사진. 기존 계정 데이터는 사용하지 않음.
+
+## 외부 HTTPS 통합 검증
+
+`python tests/release_contracts.py https://gymup-dev.https.gsmsv.site` 통과.
+
+- 회원가입, 중복 이메일 409, 잘못된 비밀번호 401, 이메일 대소문자 정규화 로그인
+- refresh 교체 및 이전 토큰 재사용 시 전체 세션 폐기, 다른 기기 세션 유지
+- 플레이리스트 미저장 null, 저장 후 조회 일치, 타 계정 조회 404
+- 시간 세트 45초 저장 후 별도 상세 조회에서 보존 확인, 범위/정수 검증
+- 기존 weight/reps 세트 요청 호환, 운동 완료
+- PNG 업로드 후 필터·스탬프 각각 polling COMPLETED 및 실제 결과 다운로드
+- 타 계정 사진 작업 조회 404
+- 아바타 목록 계약, 잘못된 필터 400
+- 로그아웃 직후 access/refresh 모두 401, 로그아웃 반복 204
+- OpenAPI 외부 게시 응답 200
+
+## 운영 모드 및 추가 검증
+
+같은 이미지의 production 컨테이너를 VM loopback의 임시 포트로 실행해 확인 후 제거했다.
+
+- production dev-token 404, development JWT로 보호 경로 401
+- production 이메일 로그인 200, 세션 JWT로 보호 경로 200
+- DB 세션 만료 후 access 및 refresh 모두 401
+- 독립 테스트 계정에만 fixture 아이템 저장 후 name/type/equipped/assetKey 및 equippedItems 일치 확인
+
+개발 서버는 development로 유지한다. 실제 iOS Release 실행·Keychain·Swift 서비스 생성 검증은 iOS 소스가 이 저장소에 없어 수행하지 않았다.
