@@ -11,6 +11,6 @@ class WebConfiguration(
     override fun addInterceptors(registry: InterceptorRegistry) {
         registry.addInterceptor(jwtAuthenticationInterceptor)
             .addPathPatterns("/api/v1/**")
-            .excludePathPatterns("/api/v1/health", "/api/v1/auth/dev-token", "/api/v1/photos/*/download")
+            .excludePathPatterns("/api/v1/health", "/api/v1/auth/dev-token", "/api/v1/auth/register", "/api/v1/auth/login", "/api/v1/auth/refresh", "/api/v1/auth/logout", "/api/v1/photos/*/download")
     }
 }
