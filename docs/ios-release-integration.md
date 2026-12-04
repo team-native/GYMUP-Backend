@@ -1,0 +1,36 @@
+# iOS Release 연동 계약 (0.2.0)
+
+개발 서버: `https://gymup-dev.https.gsmsv.site`
+API prefix: `/api/v1` (앱 네트워크 계층이 이미 prefix를 붙이면 host만 설정)
+OpenAPI: `/openapi.json`
+
+## 이메일 인증
+
+- POST `/api/v1/auth/register`: `{email,password}`, 201 TokenPair
+- POST `/api/v1/auth/login`: `{email,password}`, 200 TokenPair
+- 이메일은 trim/lowercase로 정규화한다. 비밀번호는 12~128자이며 PBKDF2 SHA-256(600,000회, 개별 salt)로 저장한다.
+- TokenPair: `{userId,accessToken,refreshToken,tokenType:"Bearer",expiresAt,refreshExpiresAt}`. 시간은 UTC ISO 8601.
+- access token 15분, refresh session 30일 고정 만료. POST `/api/v1/auth/refresh`에 `{refreshToken}`을 보내 새 TokenPair를 받는다.
+- 갱신마다 refresh token을 교체한다. 이전 토큰 재사용 시 해당 세션 전체를 폐기하므로 앱에서 갱신을 한 번씩 직렬화하고 새 쌍을 원자적으로 저장한다.
+- POST `/api/v1/auth/logout`에 `{refreshToken}`: 204. 해당 세션의 access/refresh를 즉시 무효화한다. 다른 기기 세션은 유지한다.
+- 실패: 400 VALIDATION_ERROR, 401 INVALID_CREDENTIALS/INVALID_REFRESH_TOKEN/UNAUTHORIZED, 409 EMAIL_ALREADY_REGISTERED, 429 RATE_LIMITED.
+- 오류 envelope: `{ "detail": { "code": "UNAUTHORIZED", "message": "Bearer token is invalid or expired" } }`.
+- 인증 시도는 서버가 보는 원격 주소 기준 15분에 30회 제한한다. 프록시 배포에서는 신뢰 프록시 설정 전 주소가 공유될 수 있다.
+- 이메일 소유 확인·비밀번호 재설정은 이번 API에 포함되지 않는다. 로그인은 이메일·비밀번호만 사용하며, 기존 개발 계정 데이터와 자동 연결하지 않는다.
+- production에서는 `/auth/dev-token`이 404이며 세션 없는 개발 JWT도 거부한다. 검증 서버는 development로 유지한다.
+
+## iOS 서비스 생성
+
+1. Release의 `GYMUP_API_BASE_URL`을 위 개발 host로 설정한다. 실제 운영 배포 주소는 별도 확정한다.
+2. `DebugOnboardingNetworking.swift`의 local-user 발급은 DEBUG 전용으로 유지한다. Release는 로그인/회원가입 UI에서 TokenPair를 받는다.
+3. 토큰을 Keychain에 저장하고 공통 인증 provider가 `Authorization: Bearer <accessToken>`을 제공한다. 인증 실패 시 refresh 한 번 후 원래 요청을 재시도한다. refresh 실패 시 로그인 화면으로 이동한다.
+4. `GYMUPApp.swift`, `MainTabView.swift` 및 같은 패턴의 서비스 생성 코드에서 Release를 이유로 nil을 넣는 분기를 제거하고 인증 provider를 주입한다. 로그아웃 상태는 로그인 화면으로 처리한다.
+
+## 추가 계약
+
+- GET `/api/v1/photos/jobs/{jobId}`: status PROCESSING/COMPLETED/FAILED. 완료 시 `result:{photoId,downloadUrl,expiresAt}`. 실패 시 error 코드. 처리 중 result=null. 완료/실패까지 간격을 두고 조회하고 타임아웃·백오프를 적용한다.
+- GET `/api/v1/routines/{routineId}/playlist`: `{routineId,playlist,updatedAt}`. 미저장 playlist=null. 다른 계정 루틴은 404.
+- POST `/api/v1/workouts/{workoutId}/sets`: 시간 운동은 `durationSeconds`(1~86400 정수). weight/reps는 생략 가능하고 0 저장. 기존 weight/reps 요청은 그대로 지원. 응답·저장된 세트에 durationSeconds 포함(기존 세트는 null).
+- GET `/api/v1/avatar/items`: `{items:[{itemId,name,type,unlocked,equipped,assetKey,description}],nextCursor}`. 저장된 아이템이 없으면 빈 배열이며 예시 카탈로그를 실제 아이템처럼 제공하지 않는다. type/assetKey/description은 미등록 시 null. 필터 all/unlocked/locked/equipped와 size 1~100 지원.
+
+이번 변경은 서버 저장소 대상이며 Swift 소스 변경은 포함하지 않는다.
