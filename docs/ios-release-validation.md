@@ -28,3 +28,10 @@
 - 독립 테스트 계정에만 fixture 아이템 저장 후 name/type/equipped/assetKey 및 equippedItems 일치 확인
 
 개발 서버는 development로 유지한다. 실제 iOS Release 실행·Keychain·Swift 서비스 생성 검증은 iOS 소스가 이 저장소에 없어 수행하지 않았다.
+
+## 최종 빌드 및 배포
+
+- Docker 이미지의 `gradle --no-daemon test bootJar` 실행 성공(compileTestKotlin 및 test 포함).
+- 최종 이미지 재기동 후 외부 health 200, database=ok.
+- 외부 `/openapi.json` 내용과 저장소 OpenAPI JSON이 정확히 일치함을 확인.
+- 인증 없는 보호 API 요청은 401.
