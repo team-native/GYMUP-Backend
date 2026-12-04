@@ -87,7 +87,7 @@ class AccountService(private val jdbc: JdbcTemplate, private val jwt: JwtService
         jdbc.update("UPDATE auth_sessions SET revoked = true WHERE id = ?", session["id"])
     }
 
-    private fun sessionForToken(hash: String): Map<String, Any>? = jdbc.queryForList(
+    private fun sessionForToken(hash: String): Map<String, Any?>? = jdbc.queryForList(
         "SELECT s.* FROM auth_sessions s JOIN auth_refresh_tokens t ON t.session_id = s.id WHERE t.token_hash = ? FOR UPDATE OF s", hash,
     ).firstOrNull()
 
