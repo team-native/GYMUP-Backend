@@ -122,10 +122,8 @@ class WorkoutController(
         if (exerciseId != planned["exerciseId"].toString()) {
             throw ApiException(HttpStatus.BAD_REQUEST, "INVALID_SET", "exerciseId is not the current exercise")
         }
-        val setIndex = body.int("setIndex")
-        if (setIndex !in 1..planned.int("sets")) {
-            throw ApiException(HttpStatus.BAD_REQUEST, "INVALID_SET", "setIndex is outside the planned range")
-        }
+        checkVersion(payload, body, required = false)
+        val setIndex = boundedInteger(body, "setIndex", 1, 1000)
         val sets = payload.objectList("sets")
         if (sets.any { it["exerciseId"].toString() == exerciseId && it.int("setIndex") == setIndex }) {
             throw ApiException(HttpStatus.CONFLICT, "DUPLICATE_SET", "This set has already been recorded")
@@ -157,12 +155,14 @@ class WorkoutController(
         }
         payload["sets"] = updatedSets
         payload["prs"] = prs
+        val plannedSets = max(planned.int("sets"), setIndex)
+        if (plannedSets != planned.int("sets")) updatePlan(payload, exercises, index, plannedSets)
         domainStore.save(userId, "workout", payload, workoutId)
 
-        val count = updatedSets.count { it["exerciseId"].toString() == exerciseId }
-        val action = if (count < planned.int("sets")) "REST" else "NEXT_EXERCISE"
+        val action = if (setIndex < plannedSets) "REST" else "NEXT_EXERCISE"
         return item + mapOf(
             "workoutId" to workoutId,
+            "plannedSets" to plannedSets,
             "nextAction" to action,
             "rest" to if (action == "REST") mapOf("durationSeconds" to planned.int("restSeconds", 90)) else null,
             "version" to payload["version"],
@@ -199,11 +199,14 @@ class WorkoutController(
         }
         val exercise = exercises[index]
         val exerciseId = exercise["exerciseId"].toString()
-        val completed = payload.objectList("sets").count { it["exerciseId"].toString() == exerciseId }
+        val completedIndex = payload.objectList("sets")
+            .filter { it["exerciseId"].toString() == exerciseId }
+            .maxOfOrNull { it.int("setIndex") } ?: 0
         return mapOf(
             "exerciseId" to exercise["exerciseId"],
             "exerciseName" to ExerciseNames.resolve(exercise),
-            "setIndex" to completed + 1,
+            "setIndex" to completedIndex + 1,
+            "plannedSets" to exercise.int("sets"),
             "weight" to (exercise["weight"] ?: 0),
             "reps" to (exercise["reps"] ?: 0),
             "restEndsAt" to null,
@@ -460,6 +463,32 @@ class WorkoutController(
     private fun encodeCursor(offset: Int, size: Int, total: Int): String? =
         if (offset + size < total) Base64.getUrlEncoder().withoutPadding()
             .encodeToString((offset + size).toString().toByteArray(Charsets.UTF_8)) else null
+
+    private fun boundedInteger(body: Map<String, Any?>, key: String, minimum: Int, maximum: Int): Int {
+        val value = (body[key] as? Number)?.toDouble()
+        if (value == null || !value.isFinite() || value % 1.0 != 0.0 || value < minimum || value > maximum) {
+            throw ApiException(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", "$key must be an integer between $minimum and $maximum")
+        }
+        return value.toInt()
+    }
+
+    private fun checkVersion(payload: Map<String, Any?>, body: Map<String, Any?>, required: Boolean) {
+        if (!required && !body.containsKey("expectedVersion")) return
+        val version = boundedInteger(body, "expectedVersion", 1, Int.MAX_VALUE)
+        if (version != payload.int("version", 1)) {
+            throw ApiException(HttpStatus.CONFLICT, "WORKOUT_VERSION_CONFLICT", "Workout changed; reload its latest version")
+        }
+    }
+
+    private fun updatePlan(payload: MutableMap<String, Any?>, exercises: List<Map<String, Any?>>, index: Int, count: Int) {
+        @Suppress("UNCHECKED_CAST")
+        val snapshot = (payload["routine"] as Map<String, Any?>).toMutableMap()
+        snapshot["exercises"] = exercises.mapIndexed { position, exercise ->
+            if (position == index) exercise + mapOf("originalSets" to (exercise["originalSets"] ?: exercise["sets"]), "sets" to count)
+            else exercise
+        }
+        payload["routine"] = snapshot
+    }
 
     private fun userId(request: HttpServletRequest): String =
         request.getAttribute(JwtAuthenticationInterceptor.USER_ID_ATTRIBUTE) as? String
