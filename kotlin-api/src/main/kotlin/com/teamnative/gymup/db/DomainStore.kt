@@ -1,5 +1,6 @@
 package com.teamnative.gymup.db
 
+import com.teamnative.gymup.core.ExerciseNames
 import com.fasterxml.jackson.core.type.TypeReference
 import com.fasterxml.jackson.databind.ObjectMapper
 import org.springframework.dao.EmptyResultDataAccessException
@@ -190,7 +191,7 @@ class DomainStore(
                 """INSERT INTO routine_exercises
                    (owner_id, routine_id, exercise_id, order_index, name, set_count, reps, weight, rest_seconds, extra)
                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?::jsonb)""".trimIndent(),
-                ownerId, id, exerciseId, exercise.number("order", index.toDouble()).toInt(), exercise["name"],
+                ownerId, id, exerciseId, exercise.number("order", index.toDouble()).toInt(), ExerciseNames.resolve(exercise),
                 exercise.number("sets").toInt(), exercise.number("reps").toInt(), exercise.number("weight"),
                 exercise.number("restSeconds", 90.0).toInt(), json(exercise.filterKeys { it !in exerciseKnown }),
             )
@@ -295,7 +296,7 @@ class DomainStore(
                 ).map { exercise ->
                     jsonMap(exercise.string("extra")).apply {
                         putAll(mapOf("exerciseId" to exercise["exercise_id"], "sets" to exercise["set_count"], "reps" to exercise["reps"], "weight" to exercise["weight"], "restSeconds" to exercise["rest_seconds"], "order" to exercise["order_index"]))
-                        exercise["name"]?.let { put("name", it) }
+                        put("name", ExerciseNames.resolve(this + mapOf("name" to exercise["name"])))
                     }
                 }
                 row["playlist"]?.let { payload["playlist"] = jsonMap(it.toString()) }

@@ -34,3 +34,12 @@ OpenAPI: `/openapi.json`
 - GET `/api/v1/avatar/items`: `{items:[{itemId,name,type,unlocked,equipped,assetKey,description}],nextCursor}`. 저장된 아이템이 없으면 빈 배열이며 예시 카탈로그를 실제 아이템처럼 제공하지 않는다. type/assetKey/description은 미등록 시 null. 필터 all/unlocked/locked/equipped와 size 1~100 지원.
 
 이번 변경은 서버 저장소 대상이며 Swift 소스 변경은 포함하지 않는다.
+
+## 로그인 잠금 및 운동명 보완 (2026-12-06)
+
+- 로그인 401 INVALID_CREDENTIALS의 `detail.remainingAttempts`로 남은 시도 표시.
+- 429 RATE_LIMITED의 `detail.retryAfterSeconds`와 `Retry-After`(초)는 동일하다. 이 값에서 카운트다운하고 만료 후 다시 요청한다.
+- 현재 제한은 15분에 인증 요청 30회이며 회원가입/로그인/갱신이 원격 주소 기준으로 공유한다. 실패 횟수만 세는 계정 잠금 정책은 아니다. 성공도 소비하고 구간이 끝나면 초기화된다. 기존 보호 정책은 유지한다.
+- 마지막 허용 실패의 remainingAttempts는 0이며 다음 요청부터 429. 차단 요청을 반복해도 잠금 만료가 연장되지 않는다.
+- 다음 세트의 exerciseName은 명시적 name/exerciseName을 우선한다. 기존 이름 없는 iOS ID는 레거시 표시명 매핑을 사용한다. 새/커스텀 운동은 루틴 생성·수정 시 name 또는 exerciseName을 함께 전송한다.
+- 이름을 알 수 없는 ID는 ID 자체로 표시하며 임의의 Exercise로 바꾸지 않는다. 기존 snapshot과 현재 루틴 모두 이 규칙을 사용한다.

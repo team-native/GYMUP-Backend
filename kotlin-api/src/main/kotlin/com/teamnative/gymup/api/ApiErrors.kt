@@ -12,6 +12,10 @@ import org.springframework.web.bind.MethodArgumentNotValidException
 data class ApiErrorDetail(
     val code: String,
     val message: String,
+    @get:com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+    val remainingAttempts: Int? = null,
+    @get:com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+    val retryAfterSeconds: Int? = null,
 )
 
 data class ApiErrorResponse(
@@ -22,17 +26,25 @@ class ApiException(
     val status: HttpStatus,
     val code: String,
     override val message: String,
+    val remainingAttempts: Int? = null,
+    val retryAfterSeconds: Int? = null,
 ) : RuntimeException(message)
 
 @RestControllerAdvice
 class ApiExceptionHandler {
     @ExceptionHandler(ApiException::class)
     fun handleApiException(exception: ApiException): ResponseEntity<ApiErrorResponse> =
-        ResponseEntity.status(exception.status).body(
+        ResponseEntity.status(exception.status).apply {
+            if (exception.status == HttpStatus.TOO_MANY_REQUESTS && exception.retryAfterSeconds != null) {
+                header("Retry-After", exception.retryAfterSeconds.toString())
+            }
+        }.body(
             ApiErrorResponse(
                 detail = ApiErrorDetail(
                     code = exception.code,
                     message = exception.message,
+                    remainingAttempts = exception.remainingAttempts,
+                    retryAfterSeconds = exception.retryAfterSeconds,
                 ),
             ),
         )

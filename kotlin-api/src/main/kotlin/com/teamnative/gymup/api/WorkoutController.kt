@@ -1,5 +1,6 @@
 package com.teamnative.gymup.api
 
+import com.teamnative.gymup.core.ExerciseNames
 import com.teamnative.gymup.core.JwtAuthenticationInterceptor
 import com.teamnative.gymup.db.DomainRecord
 import com.teamnative.gymup.db.DomainStore
@@ -141,7 +142,7 @@ class WorkoutController(
             "setId" to UUID.randomUUID().toString(),
             "durationSeconds" to duration,
             "exerciseId" to exerciseId,
-            "exerciseName" to (planned["name"] ?: planned["exerciseName"] ?: "Exercise"),
+            "exerciseName" to ExerciseNames.resolve(planned),
             "setIndex" to setIndex,
             "weight" to weight,
             "reps" to reps,
@@ -201,7 +202,7 @@ class WorkoutController(
         val completed = payload.objectList("sets").count { it["exerciseId"].toString() == exerciseId }
         return mapOf(
             "exerciseId" to exercise["exerciseId"],
-            "exerciseName" to (exercise["name"] ?: exercise["exerciseName"] ?: "Exercise"),
+            "exerciseName" to ExerciseNames.resolve(exercise),
             "setIndex" to completed + 1,
             "weight" to (exercise["weight"] ?: 0),
             "reps" to (exercise["reps"] ?: 0),
@@ -320,7 +321,7 @@ class WorkoutController(
             val exerciseId = exercise["exerciseId"].toString()
             mapOf(
                 "exerciseId" to exercise["exerciseId"],
-                "name" to (exercise["name"] ?: exercise["exerciseName"] ?: "Exercise"),
+                "name" to ExerciseNames.resolve(exercise),
                 "sets" to sets.filter { it["exerciseId"].toString() == exerciseId },
             )
         }

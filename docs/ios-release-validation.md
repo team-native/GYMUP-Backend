@@ -35,3 +35,10 @@
 - 최종 이미지 재기동 후 외부 health 200, database=ok.
 - 외부 `/openapi.json` 내용과 저장소 OpenAPI JSON이 정확히 일치함을 확인.
 - 인증 없는 보호 API 요청은 401.
+
+## 로그인 잠금 및 다음 세트 보완 검증 (2026-12-06)
+
+- Docker 이미지에서 `gradle --no-daemon test bootJar` 통과. 로그인 오류 메타데이터/Retry-After 및 기존 스냅샷 운동명 회귀 테스트 포함.
+- 외부 HTTPS `tests/login_next_set_contracts.py` 통과: 로그인 401 remainingAttempts, 이름 없는 bench-press, 명시 name, blank name + exerciseName 별칭 모두 저장 후 next-set 및 set 기록에서 실제 이름 유지.
+- 독립 임시 Compose Python 컨테이너에서 `tests/rate_limit_window.py` 통과: 남은 횟수 1→0, 다음 요청 429, detail.retryAfterSeconds와 Retry-After 일치, 차단 요청이 잠금을 연장하지 않음, 15분 경과 후 remainingAttempts=29 초기화. 해당 테스트 IP의 rate-limit 행만 조정하고 원래 상태를 복구함.
+- 최종 배포의 OpenAPI와 저장소 JSON 일치 및 health/DB 정상.
