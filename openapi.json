@@ -104,6 +104,16 @@
               },
               "message": {
                 "type": "string"
+              },
+              "remainingAttempts": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "현재 인증 제한 구간에서 남은 요청 횟수. 로그인 INVALID_CREDENTIALS 및 RATE_LIMITED에 제공."
+              },
+              "retryAfterSeconds": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "RATE_LIMITED에서 다음 시도까지 남은 초. Retry-After와 동일."
               }
             },
             "required": [
@@ -1867,7 +1877,7 @@
           "REST"
         ],
         "summary": "다음 세트 조회",
-        "description": "휴식 중 표시할 다음 Exercise·중량·횟수·세트 번호를 조회한다.",
+        "description": "루틴의 name 또는 exerciseName을 반환한다. 이름 없는 기존 iOS 운동 ID는 서버의 레거시 표시명 매핑을 사용하며 알 수 없는 ID는 ID 자체를 반환한다.",
         "operationId": "get_api_v1_workouts_workoutId_next_set",
         "parameters": [
           {
@@ -1884,8 +1894,40 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "exerciseId",
+                    "exerciseName",
+                    "setIndex",
+                    "weight",
+                    "reps",
+                    "restEndsAt"
+                  ],
+                  "properties": {
+                    "exerciseId": {
+                      "type": "string"
+                    },
+                    "exerciseName": {
+                      "type": "string",
+                      "example": "벤치프레스"
+                    },
+                    "setIndex": {
+                      "type": "integer"
+                    },
+                    "weight": {
+                      "type": "number"
+                    },
+                    "reps": {
+                      "type": "integer"
+                    },
+                    "restEndsAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    }
+                  }
                 }
               }
             },
@@ -2751,7 +2793,7 @@
           "ROUTINE"
         ],
         "summary": "루틴 운동 구성 수정",
-        "description": "루틴의 Exercise를 추가·수정·삭제한다.",
+        "description": "루틴의 Exercise를 추가·수정·삭제한다. 운동 표시명은 name 또는 exerciseName으로 전달할 수 있다. 커스텀 ID는 표시명을 함께 보내야 실제 운동명을 보존할 수 있다.",
         "operationId": "patch_api_v1_routines_routineId_exercises",
         "parameters": [
           {
@@ -2854,7 +2896,7 @@
           "ROUTINE"
         ],
         "summary": "루틴 생성",
-        "description": "루틴명과 운동별 세트·횟수·중량·휴식시간을 저장한다.",
+        "description": "루틴명과 운동별 세트·횟수·중량·휴식시간을 저장한다. 운동 표시명은 name 또는 exerciseName으로 전달할 수 있다. 커스텀 ID는 표시명을 함께 보내야 실제 운동명을 보존할 수 있다.",
         "operationId": "post_api_v1_routines",
         "parameters": [],
         "responses": {
@@ -3647,6 +3689,23 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "detail": {
+                    "code": "RATE_LIMITED",
+                    "message": "Authentication request limit reached",
+                    "remainingAttempts": 0,
+                    "retryAfterSeconds": 840
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "재시도까지 대기할 초",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
                 }
               }
             }
@@ -3699,6 +3758,13 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "detail": {
+                    "code": "INVALID_CREDENTIALS",
+                    "message": "Email or password is incorrect",
+                    "remainingAttempts": 29
+                  }
                 }
               }
             }
@@ -3729,6 +3795,23 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "detail": {
+                    "code": "RATE_LIMITED",
+                    "message": "Authentication request limit reached",
+                    "remainingAttempts": 0,
+                    "retryAfterSeconds": 840
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "재시도까지 대기할 초",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
                 }
               }
             }
@@ -3743,7 +3826,8 @@
               }
             }
           }
-        }
+        },
+        "description": "인증 요청 제한은 원격 주소 기준 15분에 30회(회원가입·로그인·갱신 공유). 로그인 실패 401에 remainingAttempts, 제한 초과 429에 retryAfterSeconds 및 Retry-After 제공. 마지막 허용 실패는 remainingAttempts=0, 다음 요청은 429. 성공도 요청 한도를 소비하며 구간 종료 시 초기화."
       }
     },
     "/api/v1/auth/refresh": {
@@ -3811,6 +3895,23 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "detail": {
+                    "code": "RATE_LIMITED",
+                    "message": "Authentication request limit reached",
+                    "remainingAttempts": 0,
+                    "retryAfterSeconds": 840
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "재시도까지 대기할 초",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
                 }
               }
             }
