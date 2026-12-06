@@ -207,6 +207,7 @@ class WorkoutController(
             "exerciseName" to ExerciseNames.resolve(exercise),
             "setIndex" to completedIndex + 1,
             "plannedSets" to exercise.int("sets"),
+            "version" to payload.int("version", 1),
             "weight" to (exercise["weight"] ?: 0),
             "reps" to (exercise["reps"] ?: 0),
             "restEndsAt" to null,
