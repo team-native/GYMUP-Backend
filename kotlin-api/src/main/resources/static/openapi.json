@@ -245,7 +245,8 @@
           },
           "setIndex": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "maximum": 1000
           },
           "weight": {
             "type": "number",
@@ -263,6 +264,11 @@
           "completedAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "전송하면 현재 세션 버전과 비교. 기존 클라이언트 호환을 위해 선택."
           }
         },
         "required": [
@@ -394,6 +400,56 @@
               "object",
               "null"
             ]
+          },
+          "plannedSets": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          }
+        }
+      },
+      "SetPlanRequest": {
+        "type": "object",
+        "required": [
+          "sets",
+          "expectedVersion"
+        ],
+        "properties": {
+          "sets": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "SetPlanResponse": {
+        "type": "object",
+        "required": [
+          "workoutId",
+          "exerciseId",
+          "plannedSets",
+          "recordedSets",
+          "version"
+        ],
+        "properties": {
+          "workoutId": {
+            "type": "string"
+          },
+          "exerciseId": {
+            "type": "string"
+          },
+          "plannedSets": {
+            "type": "integer"
+          },
+          "recordedSets": {
+            "type": "integer"
+          },
+          "version": {
+            "type": "integer"
           }
         }
       }
@@ -1877,7 +1933,7 @@
           "REST"
         ],
         "summary": "다음 세트 조회",
-        "description": "루틴의 name 또는 exerciseName을 반환한다. 이름 없는 기존 iOS 운동 ID는 서버의 레거시 표시명 매핑을 사용하며 알 수 없는 ID는 ID 자체를 반환한다.",
+        "description": "루틴의 name 또는 exerciseName을 반환한다. 이름 없는 기존 iOS 운동 ID는 서버의 레거시 표시명 매핑을 사용하며 알 수 없는 ID는 ID 자체를 반환한다. setIndex는 현재 운동에서 기록된 최대 번호+1이며 plannedSets와 version도 반환한다.",
         "operationId": "get_api_v1_workouts_workoutId_next_set",
         "parameters": [
           {
@@ -1926,6 +1982,12 @@
                         "null"
                       ],
                       "format": "date-time"
+                    },
+                    "plannedSets": {
+                      "type": "integer"
+                    },
+                    "version": {
+                      "type": "integer"
                     }
                   }
                 }
@@ -2410,7 +2472,7 @@
           "WORKOUT"
         ],
         "summary": "다음 운동으로 이동",
-        "description": "현재 운동 완료를 검증하고 다음 운동 또는 종료 상태로 전환한다.",
+        "description": "현재 운동의 계획을 채우지 않아도 다음 운동으로 진행한다. 수행하지 않은 세트는 기록하지 않는다. 세션 계획은 기록된 최대 setIndex(미기록 시 0)까지 줄이고 skippedSets를 응답한다. 원본 루틴 불변. IN_PROGRESS에서만 허용. completedExerciseId는 현재 운동과 일치해야 한다. expectedVersion은 선택이며 전달 시 충돌 검사.",
         "operationId": "patch_api_v1_workouts_workoutId_current_exercise",
         "parameters": [
           {
@@ -2427,8 +2489,38 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "type": "object"
+                  "type": "object",
+                  "properties": {
+                    "workoutId": {
+                      "type": "string"
+                    },
+                    "currentExercise": {
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "nextExercise": {
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "IN_PROGRESS",
+                        "READY_TO_COMPLETE"
+                      ]
+                    },
+                    "skippedSets": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "version": {
+                      "type": "integer"
+                    }
+                  }
                 }
               }
             },
@@ -2489,9 +2581,19 @@
           "content": {
             "application/json": {
               "schema": {
-                "description": "요청 본문. 원본 형태: {completedExerciseId}",
                 "type": "object",
-                "additionalProperties": true
+                "required": [
+                  "completedExerciseId"
+                ],
+                "properties": {
+                  "completedExerciseId": {
+                    "type": "string"
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
               }
             }
           },
@@ -2582,7 +2684,7 @@
           "WORKOUT"
         ],
         "summary": "운동 세트 기록",
-        "description": "기존 weight/reps 요청 호환. 시간 운동은 durationSeconds(초)를 추가하고 weight/reps 생략 가능(0 저장). 응답과 저장된 sets에도 durationSeconds가 포함된다. 시간 운동은 중량 PR 대상에서 제외.",
+        "description": "기존 weight/reps 요청 호환. 시간 운동은 durationSeconds(초)를 추가하고 weight/reps 생략 가능(0 저장). 응답과 저장된 sets에도 durationSeconds가 포함된다. 시간 운동은 중량 PR 대상에서 제외. 현재 운동의 setIndex는 계획 세트 수를 초과해도 1~1000 정수이면 기록 가능. 계획 초과 시 세션 snapshot의 sets가 해당 번호까지 늘어난다. 중복 세트 번호는 409. 원본 루틴은 변경하지 않는다. expectedVersion은 선택이며 전달 시 충돌 검사.",
         "operationId": "post_api_v1_workouts_workoutId_sets",
         "parameters": [
           {
@@ -4146,6 +4248,101 @@
           },
           "404": {
             "description": "운영 환경 비활성화",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workouts/{workoutId}/exercises/{exerciseId}/sets": {
+      "patch": {
+        "operationId": "patchWorkoutExerciseSets",
+        "tags": [
+          "WORKOUT"
+        ],
+        "summary": "진행 중 세션의 운동별 계획 세트 수 변경",
+        "description": "IN_PROGRESS 세션 snapshot만 변경한다. sets는 0~1000 정수, 이미 기록된 최대 setIndex 미만은 409 SETS_ALREADY_RECORDED. originalSets는 최초 계획을 보존한다. 원본 루틴과 다른 세션은 변경하지 않는다. 수정 응답의 version을 후속 요청에 사용한다. 세트 수 0으로 설정해도 current-exercise 호출 전에는 자동으로 다음 운동으로 이동하지 않는다.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workoutId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "exerciseId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetPlanRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetPlanResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "WORKOUT_VERSION_CONFLICT, SETS_ALREADY_RECORDED, INVALID_STATE",
             "content": {
               "application/json": {
                 "schema": {

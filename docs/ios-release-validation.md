@@ -42,3 +42,14 @@
 - 외부 HTTPS `tests/login_next_set_contracts.py` 통과: 로그인 401 remainingAttempts, 이름 없는 bench-press, 명시 name, blank name + exerciseName 별칭 모두 저장 후 next-set 및 set 기록에서 실제 이름 유지.
 - 독립 임시 Compose Python 컨테이너에서 `tests/rate_limit_window.py` 통과: 남은 횟수 1→0, 다음 요청 429, detail.retryAfterSeconds와 Retry-After 일치, 차단 요청이 잠금을 연장하지 않음, 15분 경과 후 remainingAttempts=29 초기화. 해당 테스트 IP의 rate-limit 행만 조정하고 원래 상태를 복구함.
 - 최종 배포의 OpenAPI와 저장소 JSON 일치 및 health/DB 정상.
+
+## 운동 중 세트 변경 검증 (2026-12-07)
+
+- Docker `gradle --no-daemon test bootJar` 통과. 추가 세트·계획 변경·조기 진행·원본 snapshot 불변·버전/완료 상태 검증 포함.
+- 외부 HTTPS `tests/session_set_plan_contracts.py` 통과.
+- 계획 2세트에서 3번째 세트 저장, active 복구 시 계획 자동 확장과 originalSets 보존, next-set 번호/계획 확인, 중복 기록 409.
+- 세션 계획 증가/감소와 미래 운동 계획 0/증가 지원. 기록 최대 번호 미만 축소·stale version 409, 잘못된 값/버전 누락 400, 다른 사용자 404.
+- 현재 운동의 남은 2세트 건너뛰기 및 다음 운동 0기록 상태의 3세트 건너뛰기 성공. active에는 실제 3세트만 유지.
+- 완료 결과는 실제 3세트·볼륨 150·XP 80으로 집계됨. 완료 후 계획 변경/진행/기록은 409.
+- 동일 원본 루틴으로 다시 시작하면 원래 계획 [2,3] 유지.
+- 외부 게시 OpenAPI와 저장소 JSON 일치. 기동 준비 완료 후 health/DB 정상.

@@ -43,3 +43,11 @@ OpenAPI: `/openapi.json`
 - 마지막 허용 실패의 remainingAttempts는 0이며 다음 요청부터 429. 차단 요청을 반복해도 잠금 만료가 연장되지 않는다.
 - 다음 세트의 exerciseName은 명시적 name/exerciseName을 우선한다. 기존 이름 없는 iOS ID는 레거시 표시명 매핑을 사용한다. 새/커스텀 운동은 루틴 생성·수정 시 name 또는 exerciseName을 함께 전송한다.
 - 이름을 알 수 없는 ID는 ID 자체로 표시하며 임의의 Exercise로 바꾸지 않는다. 기존 snapshot과 현재 루틴 모두 이 규칙을 사용한다.
+
+## 운동 중 세트 추가·제거 (2026-12-07)
+
+1. 기존 POST `/workouts/{workoutId}/sets`는 계획 초과 setIndex(1~1000)를 허용한다. 해당 세션 계획이 자동 확장되며 `plannedSets`와 새 `version`을 응답한다. 중복 번호는 409. setIndex가 건너뛰어져도 미수행 세트를 만들어내지 않는다.
+2. 기존 PATCH `/workouts/{workoutId}/current-exercise`는 계획 미달·0세트에서도 진행 가능하다. `{completedExerciseId,expectedVersion?}`. 응답 skippedSets는 수행하지 않은 계획 세트 수. 마지막 운동 이후 READY_TO_COMPLETE이며 기존 complete API로 완료한다.
+3. 새 PATCH `/workouts/{workoutId}/exercises/{exerciseId}/sets`: `{sets:2,expectedVersion:7}` → `{workoutId,exerciseId,plannedSets:2,recordedSets,version}`. sets 0~1000, 원본 루틴은 불변. 이미 기록된 최대 번호보다 적게 줄이면 409 SETS_ALREADY_RECORDED. 완료 세션은 409 INVALID_STATE.
+4. GET active의 routineSnapshot에 바뀐 sets와 최초 originalSets가 보존된다. GET next-set은 기록 최대 번호+1, plannedSets, version을 반환한다. 세트 수 변경 자체는 운동을 자동으로 넘기지 않는다.
+5. 새 수정 API에는 expectedVersion 필수. 기존 record/current-exercise도 선택적으로 지원한다. 409 WORKOUT_VERSION_CONFLICT면 active를 다시 조회해 UI를 동기화한다. 기록 삭제 없이 계획만 바꾸므로 세트·볼륨·보상은 실제 기록 기준을 유지한다.
