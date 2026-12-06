@@ -223,6 +223,10 @@ class WorkoutController(
         val userId = userId(request)
         val workout = ownedWorkout(userId, workoutId)
         val payload = workout.payload
+        if (payload["status"] != "IN_PROGRESS") {
+            throw ApiException(HttpStatus.CONFLICT, "INVALID_STATE", "Workout is not active")
+        }
+        checkVersion(payload, body, required = false)
         val exercises = payload.objectList("routine", "exercises")
         val index = payload.int("currentExerciseIndex")
         if (index !in exercises.indices) {
@@ -232,9 +236,10 @@ class WorkoutController(
         if (body["completedExerciseId"] != current["exerciseId"]) {
             throw ApiException(HttpStatus.CONFLICT, "INVALID_STATE", "completedExerciseId does not match current exercise")
         }
-        val completed = payload.objectList("sets").count { it["exerciseId"].toString() == current["exerciseId"].toString() }
-        if (completed < current.int("sets")) {
-            throw ApiException(HttpStatus.BAD_REQUEST, "SETS_INCOMPLETE", "Complete all planned sets before advancing")
+        val recorded = payload.objectList("sets").filter { it["exerciseId"].toString() == current["exerciseId"].toString() }
+        val skipped = max(0, current.int("sets") - recorded.size)
+        if (skipped > 0) {
+            updatePlan(payload, exercises, index, recorded.maxOfOrNull { it.int("setIndex") } ?: 0)
         }
 
         payload["currentExerciseIndex"] = index + 1
@@ -242,6 +247,7 @@ class WorkoutController(
         domainStore.save(userId, "workout", payload, workoutId)
         return mapOf(
             "workoutId" to workoutId,
+            "skippedSets" to skipped,
             "currentExercise" to next,
             "nextExercise" to next,
             "status" to if (next == null) "READY_TO_COMPLETE" else "IN_PROGRESS",
