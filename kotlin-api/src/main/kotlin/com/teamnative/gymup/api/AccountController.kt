@@ -35,16 +35,23 @@ class AccountService(private val jdbc: JdbcTemplate, private val jwt: JwtService
     private val random = SecureRandom()
     private val dummyHash = passwordHash("dummy-password-for-timing")
 
-    fun throttle(address: String) {
-        val key = digest(address)
-        val attempts = jdbc.queryForObject(
+    fun throttle(address: String): Int {
+        val state = jdbc.queryForMap(
             """INSERT INTO auth_rate_limits (bucket) VALUES (?)
                ON CONFLICT (bucket) DO UPDATE SET
-               attempts = CASE WHEN auth_rate_limits.started_at < now() - interval '15 minutes' THEN 1 ELSE auth_rate_limits.attempts + 1 END,
-               started_at = CASE WHEN auth_rate_limits.started_at < now() - interval '15 minutes' THEN now() ELSE auth_rate_limits.started_at END
-               RETURNING attempts""".trimIndent(), Int::class.java, key,
-        ) ?: 0
-        if (attempts > 30) throw ApiException(HttpStatus.TOO_MANY_REQUESTS, "RATE_LIMITED", "Try again after 15 minutes")
+               attempts = CASE WHEN auth_rate_limits.started_at <= now() - interval '15 minutes' THEN 1 ELSE auth_rate_limits.attempts + 1 END,
+               started_at = CASE WHEN auth_rate_limits.started_at <= now() - interval '15 minutes' THEN now() ELSE auth_rate_limits.started_at END
+               RETURNING attempts, GREATEST(1, CEIL(EXTRACT(EPOCH FROM started_at + interval '15 minutes' - now())))::integer AS retry_after_seconds""".trimIndent(),
+            digest(address),
+        )
+        val remaining = (30 - (state["attempts"] as Number).toInt()).coerceAtLeast(0)
+        if ((state["attempts"] as Number).toInt() > 30) {
+            throw ApiException(
+                HttpStatus.TOO_MANY_REQUESTS, "RATE_LIMITED", "Authentication request limit reached",
+                remainingAttempts = 0, retryAfterSeconds = (state["retry_after_seconds"] as Number).toInt(),
+            )
+        }
+        return remaining
     }
 
     @Transactional
@@ -59,10 +66,10 @@ class AccountService(private val jdbc: JdbcTemplate, private val jwt: JwtService
     }
 
     @Transactional
-    fun login(body: Credentials): TokenPair {
+    fun login(body: Credentials, remainingAttempts: Int): TokenPair {
         val account = jdbc.queryForList("SELECT id, password_hash FROM auth_accounts WHERE email = ?", email(body.email)).firstOrNull()
         val valid = verify(body.password, account?.get("password_hash")?.toString() ?: dummyHash)
-        if (account == null || !valid) throw ApiException(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS", "Email or password is incorrect")
+        if (account == null || !valid) throw ApiException(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS", "Email or password is incorrect", remainingAttempts = remainingAttempts)
         return newSession(account["id"].toString())
     }
 
@@ -132,8 +139,8 @@ class AccountController(private val service: AccountService) {
     }
     @PostMapping("/login")
     fun login(@Valid @RequestBody body: Credentials, request: HttpServletRequest): TokenPair {
-        service.throttle(request.remoteAddr)
-        return service.login(body)
+        val remaining = service.throttle(request.remoteAddr)
+        return service.login(body, remaining)
     }
     @PostMapping("/refresh")
     fun refresh(@Valid @RequestBody body: RefreshRequest, request: HttpServletRequest): TokenPair {
