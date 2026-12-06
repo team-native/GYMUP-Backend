@@ -255,6 +255,39 @@ class WorkoutController(
         )
     }
 
+    @PatchMapping("/workouts/{workoutId}/exercises/{exerciseId}/sets")
+    @Transactional
+    fun updatePlannedSets(
+        @PathVariable workoutId: String,
+        @PathVariable exerciseId: String,
+        @RequestBody body: Map<String, Any?>,
+        request: HttpServletRequest,
+    ): Map<String, Any?> {
+        val userId = userId(request)
+        val payload = ownedWorkout(userId, workoutId).payload
+        if (payload["status"] != "IN_PROGRESS") {
+            throw ApiException(HttpStatus.CONFLICT, "INVALID_STATE", "Workout is not active")
+        }
+        checkVersion(payload, body, required = true)
+        val count = boundedInteger(body, "sets", 0, 1000)
+        val exercises = payload.objectList("routine", "exercises")
+        val index = exercises.indexOfFirst { it["exerciseId"].toString() == exerciseId }
+        if (index < 0) throw ApiException(HttpStatus.NOT_FOUND, "EXERCISE_NOT_FOUND", "Exercise is not in this workout")
+        val recorded = payload.objectList("sets").filter { it["exerciseId"].toString() == exerciseId }
+        if (count < (recorded.maxOfOrNull { it.int("setIndex") } ?: 0)) {
+            throw ApiException(HttpStatus.CONFLICT, "SETS_ALREADY_RECORDED", "Cannot reduce below the highest recorded set index")
+        }
+        updatePlan(payload, exercises, index, count)
+        domainStore.save(userId, "workout", payload, workoutId)
+        return mapOf(
+            "workoutId" to workoutId,
+            "exerciseId" to exerciseId,
+            "plannedSets" to count,
+            "recordedSets" to recorded.size,
+            "version" to payload["version"],
+        )
+    }
+
     @PostMapping("/workouts/{workoutId}/complete")
     @Transactional
     fun completeWorkout(
