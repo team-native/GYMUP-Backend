@@ -9,11 +9,13 @@ from app.db.session import SessionFactory
 def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
-async def process_photo_job(owner_id: str, job_id: str) -> None:
+async def process_photo_job(owner_id: str, job_id: str, lease_id: str | None = None) -> None:
     """Process a claimed job; one transaction keeps the photo and job changes consistent."""
     async with SessionFactory() as session:
         job = await get_doc(session, owner_id, "photo_job", job_id)
-        if not job:
+        if not job or job.payload.get("status") not in {"QUEUED", "PROCESSING"}:
+            return
+        if lease_id is not None and (job.payload.get("status") != "PROCESSING" or job.payload.get("leaseId") != lease_id):
             return
         photo = await get_doc(session, owner_id, "photo", job.payload["photoId"])
         if not photo:

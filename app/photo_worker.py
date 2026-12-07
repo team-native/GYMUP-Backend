@@ -2,6 +2,7 @@
 import asyncio
 import logging
 from datetime import datetime, timedelta, timezone
+from uuid import uuid4
 from sqlalchemy import and_, or_, select
 from sqlalchemy.orm import aliased
 from app.api.v1.photo_worker import process_photo_job
@@ -27,7 +28,7 @@ async def recover_jobs(session) -> None:
         job.options = options
         job.updated_at = datetime.now(timezone.utc)
 
-async def claim_job() -> tuple[str, str] | None:
+async def claim_job() -> tuple[str, str, str] | None:
     async with SessionFactory() as session:
         async with session.begin():
             await recover_jobs(session)
@@ -61,18 +62,19 @@ async def claim_job() -> tuple[str, str] | None:
             ).limit(1))
             if processing:
                 return None
+            lease_id = str(uuid4())
             job.status = "PROCESSING"
-            job.options = dict(job.options or {}) | {"attempts": int((job.options or {}).get("attempts", 0)) + 1}
+            job.options = dict(job.options or {}) | {"attempts": int((job.options or {}).get("attempts", 0)) + 1, "leaseId": lease_id}
             job.updated_at = datetime.now(timezone.utc)
             await session.flush()
-            return job.owner_id, job.id
+            return job.owner_id, job.id, lease_id
 
-async def fail_job(owner_id: str, job_id: str) -> None:
+async def fail_job(owner_id: str, job_id: str, lease_id: str) -> None:
     async with SessionFactory() as session, session.begin():
         job = await session.scalar(select(PhotoJob).where(
             PhotoJob.owner_id == owner_id, PhotoJob.id == job_id,
         ).with_for_update())
-        if job and job.status == "PROCESSING":
+        if job and job.status == "PROCESSING" and (job.options or {}).get("leaseId") == lease_id:
             job.status = "FAILED"
             job.options = dict(job.options or {}) | {"error": "IMAGE_PROCESSING_FAILED", "failedAt": datetime.now(timezone.utc).isoformat()}
             job.updated_at = datetime.now(timezone.utc)
@@ -85,13 +87,13 @@ async def run_worker() -> None:
             if claimed is None:
                 await asyncio.sleep(1)
                 continue
-            owner_id, job_id = claimed
+            owner_id, job_id, lease_id = claimed
             try:
-                await process_photo_job(owner_id, job_id)
+                await process_photo_job(owner_id, job_id, lease_id)
                 logger.info("Photo job finished: %s", job_id)
             except Exception:
                 logger.exception("Photo job failed: %s", job_id)
-                await fail_job(owner_id, job_id)
+                await fail_job(owner_id, job_id, lease_id)
         except Exception:
             logger.exception("Queue unavailable; retrying")
             await asyncio.sleep(3)

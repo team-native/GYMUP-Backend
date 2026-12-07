@@ -30,13 +30,13 @@ async def main():
         for id, photo, kind in [("a", "p", "FILTER"), ("b", "p", "STAMP"), ("c", "other", "FILTER")]:
             await save_doc(session, owner, "photo_job", {"photoId": photo, "kind": kind, "status": "QUEUED", "preset": "Mirror", "layoutId": "default"}, id)
     first = await claim_job()
-    assert first == (owner, "a"), first
+    assert first[:2] == (owner, "a"), first
     second = await claim_job()
-    assert second == (owner, "c"), second
+    assert second[:2] == (owner, "c"), second
     assert await claim_job() is None
     await process_photo_job(*first)
     next_job = await claim_job()
-    assert next_job == (owner, "b"), next_job
+    assert next_job[:2] == (owner, "b"), next_job
     await process_photo_job(*next_job)
     await process_photo_job(*second)
     async with SessionFactory() as session:
@@ -53,7 +53,11 @@ async def main():
             row = await session.scalar(select(PhotoJob).where(PhotoJob.id == id))
             row.updated_at = datetime.now(timezone.utc) - timedelta(minutes=6)
     recovered = await claim_job()
-    assert recovered == (owner, "d"), recovered
+    assert recovered[:2] == (owner, "d"), recovered
+    await process_photo_job(owner, "d", "stale-lease")
+    async with SessionFactory() as session:
+        row = await session.scalar(select(PhotoJob).where(PhotoJob.id == "d"))
+        assert row.status == "PROCESSING"
     await process_photo_job(*recovered)
     async with SessionFactory() as session:
         exhausted = await session.scalar(select(PhotoJob).where(PhotoJob.id == "e"))
