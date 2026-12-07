@@ -1,3 +1,4 @@
+import logging
 from pathlib import Path
 from datetime import datetime, timezone
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -53,11 +54,11 @@ async def process_photo_job(owner_id: str, job_id: str, lease_id: str | None = N
                 workout = await get_doc(session, owner_id, "workout", photo.payload["workoutId"])
                 data = workout.payload if workout else {}
                 values = {
-                    "routine": data.get("routineName", "Workout"),
-                    "duration": f'{int(data.get("duration", 0)) // 60} min',
-                    "sets": str(data.get("totalSets", 0)),
-                    "growth": str(data.get("growthDelta", 0)),
-                    "xp": str(data.get("xp", 0)),
+                    "routine": data.get("routineName") or "Workout",
+                    "duration": f'{int(data.get("duration") or 0) // 60} min',
+                    "sets": str(data.get("totalSets") or 0),
+                    "growth": str(data.get("growthDelta") or 0),
+                    "xp": str(data.get("xp") or 0),
                 }
                 selected = stamp_options.get("fields") or list(values)
                 lines = [f"{key.title()}: {values[key]}" for key in selected if key in values]
@@ -87,6 +88,7 @@ async def process_photo_job(owner_id: str, job_id: str, lease_id: str | None = N
                 job_id,
             )
         except Exception:
+            logging.getLogger("gymup.photo_worker").exception("Photo transformation failed: %s", job_id)
             await save_doc(
                 session,
                 owner_id,

@@ -17,6 +17,7 @@ async def main():
     now = datetime.now(timezone.utc).isoformat()
     root = Path("/tmp/gymup-queue-test")
     root.mkdir(exist_ok=True)
+    Path(settings.media_root).mkdir(parents=True, exist_ok=True)
     source = root / "source.png"
     image = Image.new("RGB", (320, 320), "navy")
     ImageDraw.Draw(image).rectangle((0, 0, 140, 320), fill="orange")
@@ -41,7 +42,7 @@ async def main():
     await process_photo_job(*second)
     async with SessionFactory() as session:
         rows = (await session.scalars(select(PhotoJob).order_by(PhotoJob.id))).all()
-        assert all(row.status == "COMPLETED" for row in rows)
+        assert all(row.status == "COMPLETED" for row in rows), [(row.id, row.status, row.options) for row in rows]
         output_a = Path(rows[0].options["outputPath"])
         output_b = Path(rows[1].options["outputPath"])
         assert output_a != output_b and output_a.exists() and output_b.exists()
