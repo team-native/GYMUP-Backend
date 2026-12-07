@@ -1,5 +1,6 @@
 package com.teamnative.gymup.api
 
+import com.teamnative.gymup.core.ExerciseGuides
 import com.teamnative.gymup.core.JwtAuthenticationInterceptor
 import com.teamnative.gymup.db.DomainStore
 import jakarta.servlet.http.HttpServletRequest
@@ -16,11 +17,12 @@ import kotlin.math.roundToInt
 @RequestMapping("/api/v1")
 class GuideAndToolsController(
     private val domainStore: DomainStore,
+    private val guides: ExerciseGuides,
 ) {
     @GetMapping("/exercises/{exerciseId}/guide")
-    fun exerciseGuide(@PathVariable exerciseId: String, request: HttpServletRequest): Nothing {
+    fun exerciseGuide(@PathVariable exerciseId: String, request: HttpServletRequest): Map<String, Any?> {
         userId(request)
-        throw ApiException(HttpStatus.NOT_FOUND, "GUIDE_NOT_FOUND", "No guide is configured for this exercise")
+        return guides.find(exerciseId) ?: throw ApiException(HttpStatus.NOT_FOUND, "GUIDE_NOT_FOUND", "No guide is configured for this exercise")
     }
 
     @GetMapping("/exercises/{exerciseId}/first-time-status")
@@ -30,7 +32,7 @@ class GuideAndToolsController(
             workout.payload["status"] == "COMPLETED" &&
                 workout.payload.objectList("sets").any { it["exerciseId"].toString() == exerciseId }
         }
-        return mapOf("exerciseId" to exerciseId, "isFirstTime" to !hasHistory, "guideAvailable" to false)
+        return mapOf("exerciseId" to exerciseId, "isFirstTime" to !hasHistory, "guideAvailable" to (guides.find(exerciseId) != null))
     }
 
     @PostMapping("/tools/plate-calculator")
