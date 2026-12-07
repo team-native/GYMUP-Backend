@@ -51,3 +51,13 @@ OpenAPI: `/openapi.json`
 3. 새 PATCH `/workouts/{workoutId}/exercises/{exerciseId}/sets`: `{sets:2,expectedVersion:7}` → `{workoutId,exerciseId,plannedSets:2,recordedSets,version}`. sets 0~1000, 원본 루틴은 불변. 이미 기록된 최대 번호보다 적게 줄이면 409 SETS_ALREADY_RECORDED. 완료 세션은 409 INVALID_STATE.
 4. GET active의 routineSnapshot에 바뀐 sets와 최초 originalSets가 보존된다. GET next-set은 기록 최대 번호+1, plannedSets, version을 반환한다. 세트 수 변경 자체는 운동을 자동으로 넘기지 않는다.
 5. 새 수정 API에는 expectedVersion 필수. 기존 record/current-exercise도 선택적으로 지원한다. 409 WORKOUT_VERSION_CONFLICT면 active를 다시 조회해 UI를 동기화한다. 기록 삭제 없이 계획만 바꾸므로 세트·볼륨·보상은 실제 기록 기준을 유지한다.
+
+## 사진 편집 큐와 운동 가이드 (2026-12-07)
+
+- 기존 filters/stamps를 바로 연속 호출할 수 있다. 사진별 접수 순서로 실행되며 앞선 작업 때문에 409 PROCESSING으로 막지 않는다. 대기 중에도 접수 응답은 기존과 같이 202 PROCESSING이다.
+- 스탬프는 직전에 완료된 편집 결과에 합성한다. 새 필터는 원본에서 시작하므로 기존 스탬프를 유지하며 필터만 바꾸려면 최종 요청에서 필터+스탬프를 함께 전송한다.
+- POST `/photos/{photoId}/edits`: `{filter:{preset:"Mirror",adjustments:{}},stamp:{layoutId:"default",fields:["routine","xp"]}}` → `{jobId,photoId,status:"PROCESSING"}`. 한 작업에서 필터 후 스탬프 순서로 적용한다.
+- 작업 조회 result.downloadUrl은 해당 작업별 고정 결과다. 나중 작업이 끝나도 이전 결과를 바꾸지 않는다. photo download-url은 최신 완료 결과를 가리킨다. 서명 URL에 포함된 jobId를 변경하지 않는다.
+- 중단된 PROCESSING은 5분 후 복구 대상으로 삼고 최대 3회 시도 후 실패 종료한다. 잠금 중인 정상 처리 작업은 복구 대상에서 제외한다. 실패는 FAILED/error로 표시하며 polling을 종료한다.
+- 가이드 지원 ID: bench-press, bench, squat, deadlift, leg-press, leg-curl, plank, pushdown, fly, incline, shoulder.
+- guideAvailable은 가이드 존재 여부이며 영상 존재 여부가 아니다. mediaUrl=null이면 keyPoints/commonMistakes/targetMuscles 텍스트를 표시한다. 실제 공개 영상은 MIT OpenCourseWare의 출처/attribution을 함께 제공한다. 미등록 커스텀 운동은 404 및 guideAvailable=false.

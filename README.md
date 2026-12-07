@@ -57,8 +57,8 @@ docker compose --profile legacy-api up --build api
 ## 동작 범위와 임시 정책
 
 - API는 사용자 설정, 루틴, 운동 세션·세트·휴식, 보상, 기록·통계, 목표·아바타, 사진 업로드·앨범·편집 작업 경로를 제공합니다.
-- 사진은 공유 Docker volume에 저장합니다. Kotlin API는 작업을 `photo_jobs`에 기록하고 Python 워커가 `FOR UPDATE SKIP LOCKED`로 하나씩 가져갑니다.
-- 운동 가이드 데이터가 없어 가이드 조회는 `GUIDE_NOT_FOUND`, 아바타 아이템 카탈로그가 없어 빈 목록을 반환합니다.
+- 사진은 공유 Docker volume에 저장합니다. Kotlin API는 작업을 `photo_jobs`에 기록하고 Python 워커가 `FOR UPDATE SKIP LOCKED`와 사진별 잠금으로 순서대로 처리합니다. 필터 후 스탬프 연속 요청과 단일 합성 작업(`/photos/{photoId}/edits`), 중단 작업 복구, 작업별 고정 결과를 지원합니다.
+- 등록 운동 11개 ID의 텍스트 가이드를 제공합니다. 영상이 있는 항목은 출처와 mediaUrl을 제공하며 미등록 운동만 `GUIDE_NOT_FOUND`입니다. 아바타 아이템 카탈로그가 없으면 빈 목록을 반환합니다.
 - 성장·XP 공식은 명세에 없어 완료 세션당 Growth 10, 세트당 XP 10, 운동 완료 XP 50을 사용합니다.
 - 레거시 `documents` 행은 Kotlin에서 읽고 쓸 때 도메인 테이블로 승격합니다. 새 쓰기는 정규화된 테이블과 하위 행을 사용합니다.
 - 수정 요청은 DB 행 잠금과 유일 제약으로 직렬화하며, 운동 완료는 최신 `expectedVersion`을 요구합니다. 중복 제약 충돌은 409로 반환합니다.

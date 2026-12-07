@@ -138,21 +138,28 @@ class PhotoController(
         @PathVariable photoId: String,
         @RequestParam expires: Long,
         @RequestParam token: String,
+        @RequestParam(required = false) jobId: String? = null,
     ): ResponseEntity<ByteArray> {
         val photo = domainStore.getPhotoById(photoId)
             ?: throw ApiException(HttpStatus.NOT_FOUND, "PHOTO_NOT_FOUND", "Photo not found")
-        val expected = signDownload(photoId, photo.ownerId, expires)
+        val expected = signDownload(photoId, photo.ownerId, expires, jobId)
         if (expires < Instant.now().epochSecond || !MessageDigest.isEqual(expected.toByteArray(), token.toByteArray())) {
             throw ApiException(HttpStatus.FORBIDDEN, "DOWNLOAD_URL_EXPIRED", "Download URL is invalid or expired")
         }
-        val pathValue = photo.payload["editedPath"]?.toString()
-            ?: photo.payload["storagePath"]?.toString().orEmpty()
+        val pathValue = if (jobId != null) {
+            val job = domainStore.get(photo.ownerId, "photo_job", jobId, forUpdate = false)
+                ?: throw ApiException(HttpStatus.NOT_FOUND, "JOB_NOT_FOUND", "Photo job not found")
+            if (job.payload["photoId"] != photoId || job.payload["status"] != "COMPLETED") {
+                throw ApiException(HttpStatus.CONFLICT, "PHOTO_NOT_READY", "Photo job is not completed")
+            }
+            job.payload["outputPath"]?.toString().orEmpty()
+        } else photo.payload["editedPath"]?.toString() ?: photo.payload["storagePath"]?.toString().orEmpty()
         val path = Path.of(pathValue)
         if (!Files.isRegularFile(path)) {
             throw ApiException(HttpStatus.CONFLICT, "PHOTO_NOT_READY", "Photo file is missing")
         }
         val fileName = Path.of(photo.payload["fileName"].toString()).fileName.toString().replace("\"", "")
-        val mediaType = if (photo.payload["editedPath"] != null) MediaType.IMAGE_JPEG
+        val mediaType = if (jobId != null || photo.payload["editedPath"] != null) MediaType.IMAGE_JPEG
         else MediaType.parseMediaType(photo.payload["contentType"].toString())
         return ResponseEntity.ok()
             .contentType(mediaType)
@@ -195,7 +202,6 @@ class PhotoController(
         val userId = userId(request)
         val photo = ownedPhoto(userId, photoId)
         requireReady(photo)
-        requireNoActiveJob(userId, photoId)
         val preset = body["preset"]?.toString()
         if (preset !in FILTER_PRESETS) throw ApiException(HttpStatus.BAD_REQUEST, "INVALID_FILTER", "Unknown filter preset")
         val jobId = UUID.randomUUID().toString()
@@ -223,7 +229,6 @@ class PhotoController(
         val userId = userId(request)
         val photo = ownedPhoto(userId, photoId)
         requireReady(photo)
-        requireNoActiveJob(userId, photoId)
         if (!body.containsKey("layoutId")) throw ApiException(HttpStatus.BAD_REQUEST, "INVALID_LAYOUT", "layoutId is required")
         val jobId = UUID.randomUUID().toString()
         val payload = mutableMapOf<String, Any?>(
@@ -239,6 +244,45 @@ class PhotoController(
         return mapOf("jobId" to jobId, "photoId" to photoId, "status" to "PROCESSING")
     }
 
+    @PostMapping("/photos/{photoId}/edits")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    @Transactional
+    fun editPhoto(
+        @PathVariable photoId: String,
+        @RequestBody body: Map<String, Any?>,
+        request: HttpServletRequest,
+    ): Map<String, Any?> {
+        val ownerId = userId(request)
+        requireReady(ownedPhoto(ownerId, photoId))
+        val filter = body["filter"] as? Map<*, *>
+        val stamp = body["stamp"] as? Map<*, *>
+        if (filter == null || filter["preset"] !in FILTER_PRESETS) {
+            throw ApiException(HttpStatus.BAD_REQUEST, "INVALID_FILTER", "filter.preset is required")
+        }
+        if (stamp == null || stamp["layoutId"] !is String || stamp["layoutId"].toString().isBlank()) {
+            throw ApiException(HttpStatus.BAD_REQUEST, "INVALID_LAYOUT", "stamp.layoutId is required")
+        }
+        val jobId = UUID.randomUUID().toString()
+        val payload = mutableMapOf<String, Any?>(
+            "jobId" to jobId, "photoId" to photoId, "kind" to "FILTER_STAMP",
+            "filter" to filter, "stamp" to stamp, "status" to "QUEUED", "createdAt" to nowIso(),
+        )
+        domainStore.save(ownerId, "photo_job", payload, jobId)
+        return mapOf("jobId" to jobId, "photoId" to photoId, "status" to "PROCESSING")
+    }
+
+    private fun jobResult(job: DomainRecord, request: HttpServletRequest): Map<String, Any?> {
+        val photoId = job.payload["photoId"].toString()
+        if (job.payload["outputPath"] == null) return downloadUrl(photoId, request)
+        val expires = Instant.now().plusSeconds(DOWNLOAD_TTL_SECONDS).epochSecond
+        val token = signDownload(photoId, job.ownerId, expires, job.id)
+        return mapOf(
+            "photoId" to photoId, "jobId" to job.id,
+            "downloadUrl" to "$publicBaseUrl/api/v1/photos/$photoId/download?expires=$expires&token=$token&jobId=${job.id}",
+            "expiresAt" to Instant.ofEpochSecond(expires).toString(),
+        )
+    }
+
     @GetMapping("/photos/jobs/{jobId}")
     fun photoJobStatus(@PathVariable jobId: String, request: HttpServletRequest): Map<String, Any?> {
         val job = domainStore.get(userId(request), "photo_job", jobId, forUpdate = false)
@@ -250,7 +294,7 @@ class PhotoController(
             "status" to if (status == "QUEUED" || status == "PROCESSING") "PROCESSING" else status,
             "error" to job.payload["error"],
             "completedAt" to job.payload["completedAt"],
-            "result" to if (status == "COMPLETED") downloadUrl(job.payload["photoId"].toString(), request) else null,
+            "result" to if (status == "COMPLETED") jobResult(job, request) else null,
         )
     }
 
@@ -264,17 +308,11 @@ class PhotoController(
         }
     }
 
-    private fun requireNoActiveJob(userId: String, photoId: String) {
-        val active = domainStore.list(userId, "photo_job").any { job ->
-            job.payload["photoId"] == photoId && job.payload["status"] in setOf("QUEUED", "PROCESSING")
-        }
-        if (active) throw ApiException(HttpStatus.CONFLICT, "PROCESSING", "A photo edit is already in progress")
-    }
-
-    private fun signDownload(photoId: String, ownerId: String, expires: Long): String {
+    private fun signDownload(photoId: String, ownerId: String, expires: Long, jobId: String? = null): String {
         val mac = Mac.getInstance("HmacSHA256")
         mac.init(SecretKeySpec(jwtSecret.toByteArray(Charsets.UTF_8), "HmacSHA256"))
-        val digest = mac.doFinal("$photoId:$ownerId:$expires".toByteArray(Charsets.UTF_8))
+        val input = "$photoId:$ownerId:$expires" + if (jobId == null) "" else ":$jobId"
+        val digest = mac.doFinal(input.toByteArray(Charsets.UTF_8))
         return Base64.getUrlEncoder().withoutPadding().encodeToString(digest)
     }
 

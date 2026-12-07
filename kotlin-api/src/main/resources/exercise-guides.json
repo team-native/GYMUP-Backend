@@ -1,0 +1,259 @@
+[
+  {
+    "exerciseId": "bench-press",
+    "name": "벤치프레스",
+    "mediaUrl": "https://archive.org/download/MITPE.720S06/bench_press_first_view-220k.mp4",
+    "mediaType": "video/mp4",
+    "targetMuscles": [
+      "가슴",
+      "삼두근"
+    ],
+    "keyPoints": [
+      "발과 등을 안정적으로 지지합니다.",
+      "손목을 곧게 유지하며 천천히 밀고 내립니다."
+    ],
+    "commonMistakes": [
+      "바를 튕기기",
+      "허리를 과도하게 꺾기"
+    ],
+    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
+    "sources": [
+      "https://ocw.mit.edu/courses/pe-720-weight-training-spring-2006/pages/video/",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ],
+    "mediaAttribution": "MIT OpenCourseWare, PE.720 Weight Training (Spring 2006), linked demonstration video"
+  },
+  {
+    "exerciseId": "bench",
+    "name": "벤치프레스",
+    "mediaUrl": "https://archive.org/download/MITPE.720S06/bench_press_first_view-220k.mp4",
+    "mediaType": "video/mp4",
+    "targetMuscles": [
+      "가슴",
+      "삼두근"
+    ],
+    "keyPoints": [
+      "발과 등을 안정적으로 지지합니다.",
+      "손목을 곧게 유지하며 천천히 밀고 내립니다."
+    ],
+    "commonMistakes": [
+      "바를 튕기기",
+      "허리를 과도하게 꺾기"
+    ],
+    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
+    "sources": [
+      "https://ocw.mit.edu/courses/pe-720-weight-training-spring-2006/pages/video/",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ],
+    "mediaAttribution": "MIT OpenCourseWare, PE.720 Weight Training (Spring 2006), linked demonstration video"
+  },
+  {
+    "exerciseId": "squat",
+    "name": "스쿼트",
+    "mediaUrl": "https://archive.org/download/MITPE.720S06/squat_first_view-220k.mp4",
+    "mediaType": "video/mp4",
+    "targetMuscles": [
+      "허벅지",
+      "둔근"
+    ],
+    "keyPoints": [
+      "발바닥을 지지하고 무릎을 발 방향으로 움직입니다.",
+      "상체를 안정시킨 채 편안한 범위에서 앉고 일어납니다."
+    ],
+    "commonMistakes": [
+      "무릎을 안으로 모으기",
+      "발뒤꿈치 들기"
+    ],
+    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
+    "sources": [
+      "https://ocw.mit.edu/courses/pe-720-weight-training-spring-2006/pages/video/",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ],
+    "mediaAttribution": "MIT OpenCourseWare, PE.720 Weight Training (Spring 2006), linked demonstration video"
+  },
+  {
+    "exerciseId": "deadlift",
+    "name": "데드리프트",
+    "mediaUrl": null,
+    "mediaType": null,
+    "targetMuscles": [
+      "둔근",
+      "허벅지 뒤쪽"
+    ],
+    "keyPoints": [
+      "척추를 안정시키고 엉덩이를 뒤로 움직입니다.",
+      "기구를 몸 가까이 유지하며 천천히 일어납니다."
+    ],
+    "commonMistakes": [
+      "등을 둥글게 말기",
+      "반동으로 들어 올리기"
+    ],
+    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
+    "sources": [
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ],
+    "mediaAttribution": null
+  },
+  {
+    "exerciseId": "leg-press",
+    "name": "레그프레스",
+    "mediaUrl": "https://archive.org/download/MITPE.720S06/leg_press-220k.mp4",
+    "mediaType": "video/mp4",
+    "targetMuscles": [
+      "허벅지",
+      "둔근"
+    ],
+    "keyPoints": [
+      "등과 골반을 패드에 지지합니다.",
+      "무릎을 발 방향으로 굽히고 천천히 밀어냅니다."
+    ],
+    "commonMistakes": [
+      "골반을 패드에서 들기",
+      "무릎을 거칠게 잠그기"
+    ],
+    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
+    "sources": [
+      "https://ocw.mit.edu/courses/pe-720-weight-training-spring-2006/pages/video/",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ],
+    "mediaAttribution": "MIT OpenCourseWare, PE.720 Weight Training (Spring 2006), linked demonstration video"
+  },
+  {
+    "exerciseId": "leg-curl",
+    "name": "레그컬",
+    "mediaUrl": "https://archive.org/download/MITPE.720S06/leg_curl-220k.mp4",
+    "mediaType": "video/mp4",
+    "targetMuscles": [
+      "허벅지 뒤쪽"
+    ],
+    "keyPoints": [
+      "기구 회전축과 무릎 위치를 맞춥니다.",
+      "골반을 지지하며 무릎을 천천히 굽힙니다."
+    ],
+    "commonMistakes": [
+      "허리와 골반 들기",
+      "반동으로 패드 당기기"
+    ],
+    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
+    "sources": [
+      "https://ocw.mit.edu/courses/pe-720-weight-training-spring-2006/pages/video/",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ],
+    "mediaAttribution": "MIT OpenCourseWare, PE.720 Weight Training (Spring 2006), linked demonstration video"
+  },
+  {
+    "exerciseId": "plank",
+    "name": "플랭크",
+    "mediaUrl": null,
+    "mediaType": null,
+    "targetMuscles": [
+      "몸통 안정화 근육"
+    ],
+    "keyPoints": [
+      "팔꿈치를 어깨 아래에 두고 몸을 안정시킵니다.",
+      "허리가 처지지 않도록 지지하며 자연스럽게 호흡합니다."
+    ],
+    "commonMistakes": [
+      "숨 참기",
+      "허리를 처뜨리기"
+    ],
+    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
+    "sources": [
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ],
+    "mediaAttribution": null
+  },
+  {
+    "exerciseId": "pushdown",
+    "name": "푸시다운",
+    "mediaUrl": "https://archive.org/download/MITPE.720S06/tricep_pushdown-220k.mp4",
+    "mediaType": "video/mp4",
+    "targetMuscles": [
+      "삼두근"
+    ],
+    "keyPoints": [
+      "팔꿈치를 몸 가까이 두고 상체를 안정시킵니다.",
+      "팔꿈치를 중심으로 손잡이를 천천히 밀어냅니다."
+    ],
+    "commonMistakes": [
+      "상체를 흔들기",
+      "손목을 과도하게 꺾기"
+    ],
+    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
+    "sources": [
+      "https://ocw.mit.edu/courses/pe-720-weight-training-spring-2006/pages/video/",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ],
+    "mediaAttribution": "MIT OpenCourseWare, PE.720 Weight Training (Spring 2006), linked demonstration video"
+  },
+  {
+    "exerciseId": "fly",
+    "name": "플라이",
+    "mediaUrl": "https://archive.org/download/MITPE.720S06/chest_flies-220k.mp4",
+    "mediaType": "video/mp4",
+    "targetMuscles": [
+      "가슴"
+    ],
+    "keyPoints": [
+      "등을 지지하고 팔꿈치를 가볍게 굽힙니다.",
+      "편안한 범위에서 팔을 모았다가 천천히 엽니다."
+    ],
+    "commonMistakes": [
+      "어깨를 과도하게 뒤로 벌리기",
+      "팔을 세게 튕기기"
+    ],
+    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
+    "sources": [
+      "https://ocw.mit.edu/courses/pe-720-weight-training-spring-2006/pages/video/",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ],
+    "mediaAttribution": "MIT OpenCourseWare, PE.720 Weight Training (Spring 2006), linked demonstration video"
+  },
+  {
+    "exerciseId": "incline",
+    "name": "인클라인 프레스",
+    "mediaUrl": "https://archive.org/download/MITPE.720S06/incline_bench_press_first_view-220k.mp4",
+    "mediaType": "video/mp4",
+    "targetMuscles": [
+      "가슴",
+      "삼두근"
+    ],
+    "keyPoints": [
+      "경사 벤치에 등을 안정적으로 지지합니다.",
+      "손목을 곧게 유지하며 천천히 밀고 내립니다."
+    ],
+    "commonMistakes": [
+      "허리를 과도하게 꺾기",
+      "반동으로 밀기"
+    ],
+    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
+    "sources": [
+      "https://ocw.mit.edu/courses/pe-720-weight-training-spring-2006/pages/video/",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ],
+    "mediaAttribution": "MIT OpenCourseWare, PE.720 Weight Training (Spring 2006), linked demonstration video"
+  },
+  {
+    "exerciseId": "shoulder",
+    "name": "숄더 프레스",
+    "mediaUrl": null,
+    "mediaType": null,
+    "targetMuscles": [
+      "어깨",
+      "삼두근"
+    ],
+    "keyPoints": [
+      "몸통을 안정시키고 팔꿈치와 손목을 정렬합니다.",
+      "통제 가능한 범위에서 천천히 밀고 내립니다."
+    ],
+    "commonMistakes": [
+      "허리를 과도하게 젖히기",
+      "어깨를 급하게 움직이기"
+    ],
+    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
+    "sources": [
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ],
+    "mediaAttribution": null
+  }
+]
