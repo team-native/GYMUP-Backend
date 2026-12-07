@@ -29,10 +29,10 @@ async def main():
             await save_doc(session, owner, "photo", {"workoutId": "w", "fileName": "source.png", "contentType": "image/png", "size": source.stat().st_size, "status": "READY", "capturedAt": now, "expiresAt": now, "storagePath": str(source)}, id)
         for id, photo, kind in [("a", "p", "FILTER"), ("b", "p", "STAMP"), ("c", "other", "FILTER")]:
             await save_doc(session, owner, "photo_job", {"photoId": photo, "kind": kind, "status": "QUEUED", "preset": "Mirror", "layoutId": "default"}, id)
-    first = await claim_job()
-    assert first[:2] == (owner, "a"), first
-    second = await claim_job()
-    assert second[:2] == (owner, "c"), second
+    claimed = await asyncio.gather(claim_job(), claim_job())
+    assert {job[1] for job in claimed if job} == {"a", "c"}, claimed
+    first = next(job for job in claimed if job[1] == "a")
+    second = next(job for job in claimed if job[1] == "c")
     assert await claim_job() is None
     await process_photo_job(*first)
     next_job = await claim_job()
