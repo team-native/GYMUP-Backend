@@ -53,3 +53,15 @@
 - 완료 결과는 실제 3세트·볼륨 150·XP 80으로 집계됨. 완료 후 계획 변경/진행/기록은 409.
 - 동일 원본 루틴으로 다시 시작하면 원래 계획 [2,3] 유지.
 - 외부 게시 OpenAPI와 저장소 JSON 일치. 기동 준비 완료 후 health/DB 정상.
+
+## 사진 처리와 운동 가이드 보완 검증 (2026-12-07)
+
+- 배포 전 상태 확인: 기존 워커 실행 중, QUEUED/PROCESSING 누적 없음. 기존 API의 active-job 차단과 가이드 고정 404를 코드에서 확인함.
+- Docker 이미지의 `gradle --no-daemon test bootJar` 통과. 기존 API/인증 회귀 테스트와 사진 연속 접수·합성 요청·가이드 일치 테스트 포함.
+- 별도 생성·마이그레이션한 임시 DB에서 `tests/photo_queue_recovery.py` 통과: 병렬 claim 시 사진별 순서/다른 사진 진행, 고정 결과 파일, 중단 작업 복구, 이전 lease 실행 무시, 최대 시도 초과 FAILED, 실패 작업 뒤 다음 작업 정상 처리. 검증 DB는 종료 후 삭제.
+- 격리 검증에서 발견한 기존 workout.duration=null 스탬프 오류 수정. null-safe 요약 값으로 처리함.
+- 외부 HTTPS `tests/photo_guide_contracts.py` 통과: 필터 직후 스탬프 모두 202, Mirror의 파란색 픽셀이 스탬프 결과에도 유지, 결과 파일 차이와 이전 다운로드 바이트 보존, jobId 서명 변조 403 및 다른 사용자 404.
+- 단일 필터+스탬프 합성 작업 완료 및 결과 다운로드 성공. 잘못된 PNG는 FAILED/IMAGE_PROCESSING_FAILED로 종료.
+- 11개 등록 운동 ID 모두 guide 200·텍스트 필드 비어 있지 않음·guideAvailable=true 일치. 미등록 ID만 404/false.
+- 7개 고유 시범 영상 URL 모두 HTTPS Range 요청 206/video/mp4 확인. bench 별칭 포함 8개 ID에 영상 제공, 나머지 3개 ID는 텍스트 가이드만 제공(mediaUrl=null).
+- 배포 워커 두 Python 소스의 SHA-256이 로컬 코드와 일치. 외부 OpenAPI와 저장소 JSON 일치. 최종 작업 상태는 COMPLETED/FAILED로 종료됐고 QUEUED/PROCESSING 누적 없음.
