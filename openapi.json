@@ -214,6 +214,9 @@
                   "expiresAt": {
                     "type": "string",
                     "format": "date-time"
+                  },
+                  "jobId": {
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -450,6 +453,121 @@
           },
           "version": {
             "type": "integer"
+          }
+        }
+      },
+      "CombinedPhotoEdit": {
+        "type": "object",
+        "required": [
+          "filter",
+          "stamp"
+        ],
+        "properties": {
+          "filter": {
+            "type": "object",
+            "required": [
+              "preset"
+            ],
+            "properties": {
+              "preset": {
+                "type": "string",
+                "enum": [
+                  "Natural",
+                  "Pump",
+                  "Definition",
+                  "Mirror"
+                ]
+              },
+              "adjustments": {
+                "type": "object"
+              }
+            }
+          },
+          "stamp": {
+            "type": "object",
+            "required": [
+              "layoutId"
+            ],
+            "properties": {
+              "layoutId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "ExerciseGuide": {
+        "type": "object",
+        "required": [
+          "exerciseId",
+          "name",
+          "mediaUrl",
+          "mediaType",
+          "targetMuscles",
+          "keyPoints",
+          "commonMistakes",
+          "safetyNotice",
+          "sources"
+        ],
+        "properties": {
+          "exerciseId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "mediaUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "mediaType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mediaAttribution": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "targetMuscles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "keyPoints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "commonMistakes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "safetyNotice": {
+            "type": "string"
           }
         }
       }
@@ -975,7 +1093,7 @@
           "PHOTO"
         ],
         "summary": "Workout Stamp 합성",
-        "description": "루틴·운동시간·세트·Growth·XP를 선택한 레이아웃으로 사진에 합성한다.",
+        "description": "사진별 순차 큐로 접수한다. 다른 진행 작업 때문에 409 PROCESSING을 반환하지 않는다. 필터는 원본을 기준으로 적용하고 스탬프는 앞선 완료 결과(없으면 원본)에 합성한다. 작업별 결과 파일을 보존한다.",
         "operationId": "post_api_v1_photos_photoId_stamps",
         "parameters": [
           {
@@ -1047,7 +1165,7 @@
                 }
               }
             },
-            "description": "PROCESSING"
+            "description": "PHOTO_NOT_READY: 업로드되지 않은 사진"
           }
         },
         "requestBody": {
@@ -1078,7 +1196,7 @@
           "PHOTO"
         ],
         "summary": "사진 필터 적용",
-        "description": "Natural·Pump·Definition·Mirror 톤 보정 프리셋을 적용한다.",
+        "description": "사진별 순차 큐로 접수한다. 다른 진행 작업 때문에 409 PROCESSING을 반환하지 않는다. 필터는 원본을 기준으로 적용하고 스탬프는 앞선 완료 결과(없으면 원본)에 합성한다. 작업별 결과 파일을 보존한다.",
         "operationId": "post_api_v1_photos_photoId_filters",
         "parameters": [
           {
@@ -1150,7 +1268,7 @@
                 }
               }
             },
-            "description": "PROCESSING"
+            "description": "PHOTO_NOT_READY: 업로드되지 않은 사진"
           }
         },
         "requestBody": {
@@ -2411,7 +2529,7 @@
           "GUIDE"
         ],
         "summary": "운동 자세 가이드 조회",
-        "description": "짧은 동작 미디어·주요 자극 부위·핵심 자세·흔한 실수를 조회한다.",
+        "description": "등록된 11개 운동 ID의 한국어 텍스트 가이드. 확인된 공개 시범 영상이 있는 항목은 mediaUrl을 제공하고 없으면 mediaUrl/mediaType=null. 텍스트 가이드가 있으면 guideAvailable=true이다. 미등록 ID만 GUIDE_NOT_FOUND.",
         "operationId": "get_api_v1_exercises_exerciseId_guide",
         "parameters": [
           {
@@ -2428,8 +2546,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "type": "object"
+                  "$ref": "#/components/schemas/ExerciseGuide"
                 }
               }
             },
@@ -4192,7 +4309,7 @@
             }
           }
         ],
-        "description": "편집 접수 뒤 이 경로를 polling한다. COMPLETED이면 result.downloadUrl로 결과를 다운로드한다. FAILED는 error 코드로 처리한다. 다른 소유자의 jobId는 404."
+        "description": "사진별 순차 처리 작업을 조회한다. 대기/처리는 PROCESSING으로 표시한다. COMPLETED의 result.downloadUrl은 해당 작업의 고정 결과를 가리킨다. FAILED이면 error를 확인하고 polling을 종료한다. 재시작으로 5분 이상 중단된 작업은 최대 3회 시도 후 FAILED(WORKER_RETRY_EXHAUSTED)로 종료한다."
       }
     },
     "/api/v1/auth/dev-token": {
@@ -4343,6 +4460,110 @@
           },
           "409": {
             "description": "WORKOUT_VERSION_CONFLICT, SETS_ALREADY_RECORDED, INVALID_STATE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/photos/{photoId}/edits": {
+      "post": {
+        "operationId": "postPhotoCombinedEdit",
+        "summary": "필터와 스탬프를 한 작업으로 합성",
+        "tags": [
+          "PHOTO"
+        ],
+        "description": "원본에 filter를 적용한 뒤 stamp를 합성해 큐에 넣는다. 사진별 요청 접수 순서로 처리한다. 작업 결과는 GET /photos/jobs/{jobId}로 조회한다.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "photoId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CombinedPhotoEdit"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "접수",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "jobId",
+                    "photoId",
+                    "status"
+                  ],
+                  "properties": {
+                    "jobId": {
+                      "type": "string"
+                    },
+                    "photoId": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "PROCESSING"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
             "content": {
               "application/json": {
                 "schema": {

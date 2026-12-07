@@ -2,7 +2,7 @@
 import asyncio
 import logging
 from datetime import datetime, timedelta, timezone
-from sqlalchemy import select
+from sqlalchemy import and_, or_, select
 from sqlalchemy.orm import aliased
 from app.api.v1.photo_worker import process_photo_job
 from app.db.models import PhotoJob, ProgressPhoto
@@ -36,8 +36,16 @@ async def claim_job() -> tuple[str, str] | None:
                 active.owner_id == PhotoJob.owner_id, active.photo_id == PhotoJob.photo_id,
                 active.status == "PROCESSING",
             ).exists()
+            older = aliased(PhotoJob)
+            earlier_queued = select(older.id).where(
+                older.owner_id == PhotoJob.owner_id, older.photo_id == PhotoJob.photo_id,
+                older.status == "QUEUED",
+                or_(older.created_at < PhotoJob.created_at, and_(
+                    older.created_at == PhotoJob.created_at, older.id < PhotoJob.id,
+                )),
+            ).exists()
             job = await session.scalar(select(PhotoJob).where(
-                PhotoJob.status == "QUEUED", ~busy,
+                PhotoJob.status == "QUEUED", ~busy, ~earlier_queued,
             ).order_by(PhotoJob.created_at, PhotoJob.id).limit(1).with_for_update(skip_locked=True))
             if job is None:
                 return None
