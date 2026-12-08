@@ -45,3 +45,19 @@ S3 계정/버킷이 아직 제공되지 않아 현재 사용할 수 있는 방�
 전용 영상은 SFTP /home/ubuntu/gymup-video-incoming 에 <exerciseId>.mp4로 업로드할 수 있도록 비공개 준비 경로를 사용한다. 업로드 후 공개 전 검증이 필요하다.
 이전 기록 API 전체 세트와 최근 세션 선택·기존 대표 필드 및 기록 없음 응답을 외부 개발 HTTPS에서 검증했다. Kotlin test bootJar 통과. 개발/운영 이미지에서 MIT 영상 링크를 제거했다.
 93개 ID 미전달로 나머지 가이드 확장과 전용 영상 연결은 대기 중. 개인정보처리방침 공개문서도 보관 기간/탈퇴 검토와 운영 주체 정보 확정 전이므로 발행하지 않음.
+
+## 최종 운영 주소와 93개 ID 수신 (2026-12-08)
+
+실제 GSMSV 설정에 맞춰 운영 주소는 https://native-gymup.https.gsmsv.site, 내부 8080으로 수정했다. 외부 health 200/database ok를 확인했다. 이전 gymup 서브도메인/8004 안내는 폐기한다.
+앱에서 전달받은 93개 ID를 spec/exercise-catalog.json에 저장하고 모두 텍스트 가이드를 제공한다. bench-press는 이전 클라이언트 호환용 별칭으로만 추가되어 서버는 94개 ID를 지원한다. deadlift=루마니안 데드리프트, conventional-deadlift=컨벤셔널 데드리프트, incline=인클라인 덤벨 프레스, fly=케이블 플라이로 분리했다.
+
+### 전용 영상 전달/게시
+
+1. SFTP `ubuntu@ssh.gsmsv.site`, 포트 24132에 기존 VM 접속 정보로 연결한다.
+2. `/home/ubuntu/gymup-video-incoming/<exerciseId>.mp4`로 GYMUP 소유 영상을 업로드한다. 로그인 정보는 저장소/문서에 기록하지 않는다.
+3. VM에서 `python3 /home/ubuntu/gymup/deploy/publish-guide-video.py <exerciseId>` 실행. ffprobe로 5~8초, 16:9, H.264/yuv420p 및 선택 AAC를 검사한다. 최대 50MiB, 등록된 ID만 허용한다.
+4. 검사 통과 시 `/home/ubuntu/gymup-guide-media/<exerciseId>.mp4`로 원자적으로 게시된다. 공개 경로는 `/media/guides/<exerciseId>.mp4`이며 운영/개발 host에서 제공된다.
+5. 가이드 응답은 실제 파일이 있을 때만 해당 host의 mediaUrl과 mediaAttribution=GYMUP을 반환한다. 영상 없으면 null. bench-press 별칭은 bench.mp4를 사용한다. 공개 시범 영상이므로 인증 없는 읽기를 지원하며 개인 오운완 사진 저장소와 분리한다.
+6. 업로드 전 파일 재배포 권한은 GYMUP 팀에서 확인한다. S3 자격증명이 없는 현재는 VM 저장소를 사용하며 CDN/외부 오브젝트 스토리지 이전은 후속 작업이다.
+
+개인정보처리방침과 탈퇴 정책은 여전히 미확정이며 이 작업으로 개인정보 보관 기한이나 삭제 보장을 임의 확정하지 않는다.
