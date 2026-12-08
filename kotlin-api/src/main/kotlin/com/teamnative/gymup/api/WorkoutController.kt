@@ -175,15 +175,31 @@ class WorkoutController(
         request: HttpServletRequest,
         @RequestParam(required = false) beforeWorkoutId: String?,
     ): Map<String, Any?> {
-        val record = previousRecord(userId(request), exerciseId)
-            ?: return mapOf("exerciseId" to exerciseId, "hasPreviousRecord" to false)
+        val owner = userId(request)
+        val cutoff = beforeWorkoutId?.let { ownedWorkout(owner, it).createdAt }
+        val session = domainStore.list(owner, "workout")
+            .filter { it.payload["status"] == "COMPLETED" && (cutoff == null || it.createdAt < cutoff) }
+            .filter { it.payload.objectList("sets").any { set -> set["exerciseId"].toString() == exerciseId } }
+            .maxWithOrNull(compareBy<DomainRecord> {
+                parseDateTime((it.payload["endedAt"] ?: it.payload["completedAt"] ?: it.updatedAt.toString()).toString()).toInstant()
+            }.thenBy { it.id })
+            ?: return mapOf("exerciseId" to exerciseId, "hasPreviousRecord" to false, "sets" to emptyList<Any>())
+        val sets = session.payload.objectList("sets")
+            .filter { it["exerciseId"].toString() == exerciseId }
+            .sortedBy { it.int("setIndex") }
+        val record = sets.maxWithOrNull(compareBy<Map<String, Any?>> { it.double("weight") * it.int("reps") }.thenBy { it.int("setIndex") })!!
         return mapOf(
             "exerciseId" to exerciseId,
             "hasPreviousRecord" to true,
+            "workoutId" to session.id,
             "weight" to record["weight"],
             "reps" to record["reps"],
             "setIndex" to record["setIndex"],
             "performedAt" to record["completedAt"],
+            "sets" to sets.map { set -> mapOf(
+                "setIndex" to set["setIndex"], "weight" to set["weight"], "reps" to set["reps"],
+                "durationSeconds" to set["durationSeconds"],
+            ) },
         )
     }
 
