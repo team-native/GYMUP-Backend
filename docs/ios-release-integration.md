@@ -61,3 +61,8 @@ OpenAPI: `/openapi.json`
 - 중단된 PROCESSING은 5분 후 복구 대상으로 삼고 최대 3회 시도 후 실패 종료한다. 잠금 중인 정상 처리 작업은 복구 대상에서 제외한다. 실패는 FAILED/error로 표시하며 polling을 종료한다.
 - 가이드 지원 ID: bench-press, bench, squat, deadlift, leg-press, leg-curl, plank, pushdown, fly, incline, shoulder.
 - guideAvailable은 가이드 존재 여부이며 영상 존재 여부가 아니다. mediaUrl=null이면 keyPoints/commonMistakes/targetMuscles 텍스트를 표시한다. 실제 공개 영상은 MIT OpenCourseWare의 출처/attribution을 함께 제공한다. 미등록 커스텀 운동은 404 및 guideAvailable=false.
+
+## 운영 주소와 전체 운동 가이드 (2026-12-08)
+
+Release host는 `https://native-gymup.https.gsmsv.site`, API prefix는 `/api/v1`이다. 개발 host는 변경하지 않는다. 운영은 독립 DB/사진/인증 비밀값을 사용하므로 개발 계정·기록·JWT를 옮겨 사용하지 않는다. 운영 회원가입/로그인을 새로 진행한다.
+운영 가이드는 앱 공식 93개 ID 전부를 지원하고 bench-press 과거 별칭도 유지한다. 영상 미등록 시 mediaUrl=null, 텍스트 필드는 항상 제공. 전용 영상 게시 시 mediaAttribution=GYMUP으로 변경된다. 정확한 ID와 이름은 spec/exercise-catalog.json 참고.
