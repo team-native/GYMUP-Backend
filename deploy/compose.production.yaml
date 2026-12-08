@@ -28,7 +28,7 @@ services:
       GYMUP_KOTLIN_PORT: 8001
       GYMUP_MEDIA_ROOT: /srv/gymup/data/media
     ports:
-      - "8004:8001"
+      - "8080:8001"
     volumes:
       - production-media:/srv/gymup/data/media
     depends_on:
