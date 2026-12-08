@@ -1,0 +1,467 @@
+[
+  {
+    "exerciseId": "bench",
+    "name": "벤치프레스",
+    "category": "가슴"
+  },
+  {
+    "exerciseId": "incline",
+    "name": "인클라인 덤벨 프레스",
+    "category": "가슴"
+  },
+  {
+    "exerciseId": "fly",
+    "name": "케이블 플라이",
+    "category": "가슴"
+  },
+  {
+    "exerciseId": "dips",
+    "name": "딥스",
+    "category": "가슴"
+  },
+  {
+    "exerciseId": "chest-press",
+    "name": "체스트 프레스 머신",
+    "category": "가슴"
+  },
+  {
+    "exerciseId": "incline-bench",
+    "name": "인클라인 벤치프레스",
+    "category": "가슴"
+  },
+  {
+    "exerciseId": "decline-bench",
+    "name": "디클라인 벤치프레스",
+    "category": "가슴"
+  },
+  {
+    "exerciseId": "dumbbell-bench",
+    "name": "덤벨 벤치프레스",
+    "category": "가슴"
+  },
+  {
+    "exerciseId": "dumbbell-fly",
+    "name": "덤벨 플라이",
+    "category": "가슴"
+  },
+  {
+    "exerciseId": "pec-deck",
+    "name": "펙 덱 플라이",
+    "category": "가슴"
+  },
+  {
+    "exerciseId": "push-up",
+    "name": "푸시업",
+    "category": "가슴"
+  },
+  {
+    "exerciseId": "incline-push-up",
+    "name": "인클라인 푸시업",
+    "category": "가슴"
+  },
+  {
+    "exerciseId": "low-cable-fly",
+    "name": "로우 케이블 플라이",
+    "category": "가슴"
+  },
+  {
+    "exerciseId": "smith-incline",
+    "name": "스미스 머신 인클라인 프레스",
+    "category": "가슴"
+  },
+  {
+    "exerciseId": "dumbbell-pullover",
+    "name": "덤벨 풀오버",
+    "category": "가슴"
+  },
+  {
+    "exerciseId": "lat",
+    "name": "랫 풀다운",
+    "category": "등"
+  },
+  {
+    "exerciseId": "row",
+    "name": "시티드 로우",
+    "category": "등"
+  },
+  {
+    "exerciseId": "dumbbell-row",
+    "name": "원암 덤벨 로우",
+    "category": "등"
+  },
+  {
+    "exerciseId": "pull-up",
+    "name": "풀업",
+    "category": "등"
+  },
+  {
+    "exerciseId": "chin-up",
+    "name": "친업",
+    "category": "등"
+  },
+  {
+    "exerciseId": "assisted-pull-up",
+    "name": "어시스트 풀업",
+    "category": "등"
+  },
+  {
+    "exerciseId": "barbell-row",
+    "name": "바벨 로우",
+    "category": "등"
+  },
+  {
+    "exerciseId": "t-bar-row",
+    "name": "티바 로우",
+    "category": "등"
+  },
+  {
+    "exerciseId": "straight-arm-pulldown",
+    "name": "스트레이트 암 풀다운",
+    "category": "등"
+  },
+  {
+    "exerciseId": "machine-row",
+    "name": "머신 로우",
+    "category": "등"
+  },
+  {
+    "exerciseId": "back-extension",
+    "name": "백 익스텐션",
+    "category": "등"
+  },
+  {
+    "exerciseId": "shrug",
+    "name": "바벨 슈러그",
+    "category": "등"
+  },
+  {
+    "exerciseId": "inverted-row",
+    "name": "인버티드 로우",
+    "category": "등"
+  },
+  {
+    "exerciseId": "conventional-deadlift",
+    "name": "컨벤셔널 데드리프트",
+    "category": "등"
+  },
+  {
+    "exerciseId": "shoulder",
+    "name": "숄더 프레스",
+    "category": "어깨"
+  },
+  {
+    "exerciseId": "ohp",
+    "name": "오버헤드 프레스",
+    "category": "어깨"
+  },
+  {
+    "exerciseId": "lateral-raise",
+    "name": "사이드 레터럴 레이즈",
+    "category": "어깨"
+  },
+  {
+    "exerciseId": "front-raise",
+    "name": "프론트 레이즈",
+    "category": "어깨"
+  },
+  {
+    "exerciseId": "rear-delt-fly",
+    "name": "리어 델트 플라이",
+    "category": "어깨"
+  },
+  {
+    "exerciseId": "face-pull",
+    "name": "페이스 풀",
+    "category": "어깨"
+  },
+  {
+    "exerciseId": "arnold-press",
+    "name": "아놀드 프레스",
+    "category": "어깨"
+  },
+  {
+    "exerciseId": "cable-lateral-raise",
+    "name": "케이블 레터럴 레이즈",
+    "category": "어깨"
+  },
+  {
+    "exerciseId": "machine-shoulder-press",
+    "name": "머신 숄더 프레스",
+    "category": "어깨"
+  },
+  {
+    "exerciseId": "upright-row",
+    "name": "업라이트 로우",
+    "category": "어깨"
+  },
+  {
+    "exerciseId": "reverse-pec-deck",
+    "name": "리버스 펙 덱",
+    "category": "어깨"
+  },
+  {
+    "exerciseId": "curl",
+    "name": "바벨 컬",
+    "category": "팔"
+  },
+  {
+    "exerciseId": "hammer",
+    "name": "해머 컬",
+    "category": "팔"
+  },
+  {
+    "exerciseId": "pushdown",
+    "name": "트라이셉스 푸시다운",
+    "category": "팔"
+  },
+  {
+    "exerciseId": "alternate-curl",
+    "name": "얼터네이트 덤벨 컬",
+    "category": "팔"
+  },
+  {
+    "exerciseId": "preacher-curl",
+    "name": "프리처 컬",
+    "category": "팔"
+  },
+  {
+    "exerciseId": "cable-curl",
+    "name": "케이블 컬",
+    "category": "팔"
+  },
+  {
+    "exerciseId": "concentration-curl",
+    "name": "컨센트레이션 컬",
+    "category": "팔"
+  },
+  {
+    "exerciseId": "skull-crusher",
+    "name": "라잉 트라이셉스 익스텐션",
+    "category": "팔"
+  },
+  {
+    "exerciseId": "overhead-extension",
+    "name": "오버헤드 트라이셉스 익스텐션",
+    "category": "팔"
+  },
+  {
+    "exerciseId": "close-grip-bench",
+    "name": "클로즈 그립 벤치프레스",
+    "category": "팔"
+  },
+  {
+    "exerciseId": "kickback",
+    "name": "덤벨 킥백",
+    "category": "팔"
+  },
+  {
+    "exerciseId": "rope-pushdown",
+    "name": "로프 푸시다운",
+    "category": "팔"
+  },
+  {
+    "exerciseId": "wrist-curl",
+    "name": "리스트 컬",
+    "category": "팔"
+  },
+  {
+    "exerciseId": "bench-dip",
+    "name": "벤치 딥",
+    "category": "팔"
+  },
+  {
+    "exerciseId": "squat",
+    "name": "바벨 스쿼트",
+    "category": "하체"
+  },
+  {
+    "exerciseId": "deadlift",
+    "name": "루마니안 데드리프트",
+    "category": "하체"
+  },
+  {
+    "exerciseId": "leg-press",
+    "name": "레그 프레스",
+    "category": "하체"
+  },
+  {
+    "exerciseId": "leg-curl",
+    "name": "레그 컬",
+    "category": "하체"
+  },
+  {
+    "exerciseId": "leg-extension",
+    "name": "레그 익스텐션",
+    "category": "하체"
+  },
+  {
+    "exerciseId": "calf-raise",
+    "name": "카프 레이즈",
+    "category": "하체"
+  },
+  {
+    "exerciseId": "front-squat",
+    "name": "프론트 스쿼트",
+    "category": "하체"
+  },
+  {
+    "exerciseId": "goblet-squat",
+    "name": "고블릿 스쿼트",
+    "category": "하체"
+  },
+  {
+    "exerciseId": "bulgarian-split-squat",
+    "name": "불가리안 스플릿 스쿼트",
+    "category": "하체"
+  },
+  {
+    "exerciseId": "lunge",
+    "name": "워킹 런지",
+    "category": "하체"
+  },
+  {
+    "exerciseId": "hip-thrust",
+    "name": "힙 쓰러스트",
+    "category": "하체"
+  },
+  {
+    "exerciseId": "hack-squat",
+    "name": "핵 스쿼트",
+    "category": "하체"
+  },
+  {
+    "exerciseId": "sumo-deadlift",
+    "name": "스모 데드리프트",
+    "category": "하체"
+  },
+  {
+    "exerciseId": "hip-abduction",
+    "name": "힙 어브덕션",
+    "category": "하체"
+  },
+  {
+    "exerciseId": "hip-adduction",
+    "name": "힙 어덕션",
+    "category": "하체"
+  },
+  {
+    "exerciseId": "step-up",
+    "name": "스텝업",
+    "category": "하체"
+  },
+  {
+    "exerciseId": "glute-bridge",
+    "name": "글루트 브리지",
+    "category": "하체"
+  },
+  {
+    "exerciseId": "air-squat",
+    "name": "맨몸 스쿼트",
+    "category": "하체"
+  },
+  {
+    "exerciseId": "plank",
+    "name": "플랭크",
+    "category": "복근"
+  },
+  {
+    "exerciseId": "crunch",
+    "name": "크런치",
+    "category": "복근"
+  },
+  {
+    "exerciseId": "hanging-leg-raise",
+    "name": "행잉 레그 레이즈",
+    "category": "복근"
+  },
+  {
+    "exerciseId": "lying-leg-raise",
+    "name": "레그 레이즈",
+    "category": "복근"
+  },
+  {
+    "exerciseId": "russian-twist",
+    "name": "러시안 트위스트",
+    "category": "복근"
+  },
+  {
+    "exerciseId": "side-plank",
+    "name": "사이드 플랭크",
+    "category": "복근"
+  },
+  {
+    "exerciseId": "ab-wheel",
+    "name": "앱 롤아웃",
+    "category": "복근"
+  },
+  {
+    "exerciseId": "cable-crunch",
+    "name": "케이블 크런치",
+    "category": "복근"
+  },
+  {
+    "exerciseId": "dead-bug",
+    "name": "데드버그",
+    "category": "복근"
+  },
+  {
+    "exerciseId": "bicycle-crunch",
+    "name": "바이시클 크런치",
+    "category": "복근"
+  },
+  {
+    "exerciseId": "hollow-hold",
+    "name": "할로우 홀드",
+    "category": "복근"
+  },
+  {
+    "exerciseId": "burpee",
+    "name": "버피",
+    "category": "유산소"
+  },
+  {
+    "exerciseId": "mountain-climber",
+    "name": "마운틴 클라이머",
+    "category": "유산소"
+  },
+  {
+    "exerciseId": "jumping-jack",
+    "name": "점핑잭",
+    "category": "유산소"
+  },
+  {
+    "exerciseId": "kettlebell-swing",
+    "name": "케틀벨 스윙",
+    "category": "유산소"
+  },
+  {
+    "exerciseId": "rowing-machine",
+    "name": "로잉 머신",
+    "category": "유산소"
+  },
+  {
+    "exerciseId": "jump-rope",
+    "name": "줄넘기",
+    "category": "유산소"
+  },
+  {
+    "exerciseId": "box-jump",
+    "name": "박스 점프",
+    "category": "유산소"
+  },
+  {
+    "exerciseId": "assault-bike",
+    "name": "어썰트 바이크",
+    "category": "유산소"
+  },
+  {
+    "exerciseId": "thruster",
+    "name": "스러스터",
+    "category": "유산소"
+  },
+  {
+    "exerciseId": "battle-rope",
+    "name": "배틀 로프",
+    "category": "유산소"
+  }
+]

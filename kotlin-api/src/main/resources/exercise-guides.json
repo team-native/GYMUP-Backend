@@ -1,251 +1,2356 @@
 [
   {
-    "exerciseId": "bench-press",
-    "name": "벤치프레스",
-    "mediaUrl": null,
-    "mediaType": null,
-    "targetMuscles": [
-      "가슴",
-      "삼두근"
-    ],
-    "keyPoints": [
-      "발과 등을 안정적으로 지지합니다.",
-      "손목을 곧게 유지하며 천천히 밀고 내립니다."
-    ],
-    "commonMistakes": [
-      "바를 튕기기",
-      "허리를 과도하게 꺾기"
-    ],
-    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
-    "sources": [
-      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
-    ],
-    "mediaAttribution": null
-  },
-  {
     "exerciseId": "bench",
     "name": "벤치프레스",
+    "category": "가슴",
     "mediaUrl": null,
     "mediaType": null,
+    "mediaAttribution": null,
     "targetMuscles": [
       "가슴",
       "삼두근"
     ],
     "keyPoints": [
-      "발과 등을 안정적으로 지지합니다.",
-      "손목을 곧게 유지하며 천천히 밀고 내립니다."
+      "벤치에 등을 지지하고 발을 바닥에 고정합니다.",
+      "바를 가슴 쪽으로 천천히 내리고 손목과 팔꿈치를 정렬해 밀어냅니다."
     ],
     "commonMistakes": [
-      "바를 튕기기",
-      "허리를 과도하게 꺾기"
+      "바를 가슴에서 튕기기",
+      "보조자 없이 무리한 중량 시도"
     ],
-    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
     "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
       "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "incline",
+    "name": "인클라인 덤벨 프레스",
+    "category": "가슴",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "가슴",
+      "전면 어깨",
+      "삼두근"
     ],
-    "mediaAttribution": null
+    "keyPoints": [
+      "경사 벤치에 등을 지지하고 덤벨을 가슴 양옆에 둡니다.",
+      "좌우 덤벨을 통제하며 위로 밀고 천천히 내립니다."
+    ],
+    "commonMistakes": [
+      "허리를 과도하게 꺾기",
+      "덤벨을 급하게 떨어뜨리기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "fly",
+    "name": "케이블 플라이",
+    "category": "가슴",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "가슴",
+      "전면 어깨"
+    ],
+    "keyPoints": [
+      "케이블 손잡이를 잡고 한 발을 앞에 두어 몸통을 고정합니다.",
+      "팔꿈치 굽힘을 유지하며 양손을 가슴 앞에서 모읍니다."
+    ],
+    "commonMistakes": [
+      "팔꿈치를 반복해서 펴고 굽히기",
+      "어깨를 뒤로 과도하게 벌리기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "dips",
+    "name": "딥스",
+    "category": "가슴",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "가슴",
+      "삼두근",
+      "전면 어깨"
+    ],
+    "keyPoints": [
+      "평행봉에서 어깨를 안정시키고 몸을 지지합니다.",
+      "통증 없는 범위까지만 팔꿈치를 굽혔다가 밀어 올립니다."
+    ],
+    "commonMistakes": [
+      "어깨를 깊게 내려 늘리기",
+      "몸을 앞뒤로 흔들기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "chest-press",
+    "name": "체스트 프레스 머신",
+    "category": "가슴",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "가슴",
+      "삼두근"
+    ],
+    "keyPoints": [
+      "손잡이가 가슴 높이에 오도록 좌석을 조절합니다.",
+      "등을 패드에 붙이고 손잡이를 부드럽게 밀어냅니다."
+    ],
+    "commonMistakes": [
+      "어깨를 앞으로 말기",
+      "추를 충돌시키기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "incline-bench",
+    "name": "인클라인 벤치프레스",
+    "category": "가슴",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "가슴",
+      "전면 어깨",
+      "삼두근"
+    ],
+    "keyPoints": [
+      "경사 벤치에서 바를 잡고 발과 등을 고정합니다.",
+      "바를 윗가슴 쪽으로 통제해 내린 뒤 밀어냅니다."
+    ],
+    "commonMistakes": [
+      "바를 목 쪽으로 내리기",
+      "허리를 과도하게 젖히기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "decline-bench",
+    "name": "디클라인 벤치프레스",
+    "category": "가슴",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "가슴",
+      "삼두근"
+    ],
+    "keyPoints": [
+      "하향 벤치의 다리 고정부를 확인하고 보조자와 준비합니다.",
+      "바를 가슴 아래쪽 방향으로 천천히 내리고 밀어냅니다."
+    ],
+    "commonMistakes": [
+      "다리 고정 없이 시작하기",
+      "바를 얼굴 방향으로 이동시키기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "dumbbell-bench",
+    "name": "덤벨 벤치프레스",
+    "category": "가슴",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "가슴",
+      "삼두근"
+    ],
+    "keyPoints": [
+      "평벤치에 등을 대고 덤벨을 가슴 양옆에 둡니다.",
+      "양쪽 팔을 같은 속도로 밀고 천천히 되돌립니다."
+    ],
+    "commonMistakes": [
+      "덤벨끼리 부딪치기",
+      "어깨를 벤치 밖으로 과도하게 내리기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "dumbbell-fly",
+    "name": "덤벨 플라이",
+    "category": "가슴",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "가슴",
+      "전면 어깨"
+    ],
+    "keyPoints": [
+      "평벤치에서 팔꿈치를 약간 굽힌 채 덤벨을 위로 듭니다.",
+      "팔꿈치 각도를 유지하며 편안한 범위로 벌리고 모읍니다."
+    ],
+    "commonMistakes": [
+      "팔을 너무 깊게 벌리기",
+      "무거운 중량으로 팔꿈치 펴기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "pec-deck",
+    "name": "펙 덱 플라이",
+    "category": "가슴",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "가슴"
+    ],
+    "keyPoints": [
+      "좌석을 조절해 팔이 어깨보다 높아지지 않게 둡니다.",
+      "등을 패드에 지지하며 양팔을 천천히 모읍니다."
+    ],
+    "commonMistakes": [
+      "몸통을 앞으로 튕기기",
+      "어깨를 뒤로 과도하게 젖히기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "push-up",
+    "name": "푸시업",
+    "category": "가슴",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "가슴",
+      "삼두근",
+      "몸통"
+    ],
+    "keyPoints": [
+      "손과 발로 지지하고 머리부터 발까지 정렬합니다.",
+      "몸을 함께 낮췄다가 바닥을 밀며 올라옵니다."
+    ],
+    "commonMistakes": [
+      "허리를 처뜨리기",
+      "목만 바닥 쪽으로 내밀기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "incline-push-up",
+    "name": "인클라인 푸시업",
+    "category": "가슴",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "가슴",
+      "삼두근",
+      "몸통"
+    ],
+    "keyPoints": [
+      "움직이지 않는 높은 지지대에 손을 둡니다.",
+      "몸을 일직선으로 유지하며 지지대로 가슴을 가까이합니다."
+    ],
+    "commonMistakes": [
+      "미끄러운 지지대 사용",
+      "엉덩이를 뒤로 빼기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "low-cable-fly",
+    "name": "로우 케이블 플라이",
+    "category": "가슴",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "가슴",
+      "전면 어깨"
+    ],
+    "keyPoints": [
+      "낮은 풀리 손잡이를 잡고 몸통을 안정시킵니다.",
+      "팔꿈치 각도를 유지하며 아래에서 가슴 앞 위쪽으로 모읍니다."
+    ],
+    "commonMistakes": [
+      "어깨를 으쓱하기",
+      "몸통 반동으로 끌어올리기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "smith-incline",
+    "name": "스미스 머신 인클라인 프레스",
+    "category": "가슴",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "가슴",
+      "삼두근"
+    ],
+    "keyPoints": [
+      "벤치 위치와 안전 스토퍼를 먼저 맞춥니다.",
+      "경사 벤치에 등을 지지하고 고정 궤도에 맞춰 밀어냅니다."
+    ],
+    "commonMistakes": [
+      "안전 스토퍼 없이 시작하기",
+      "손목을 과도하게 젖히기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "dumbbell-pullover",
+    "name": "덤벨 풀오버",
+    "category": "가슴",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "가슴",
+      "광배근"
+    ],
+    "keyPoints": [
+      "벤치에서 몸통을 지지하고 덤벨을 두 손으로 안정되게 잡습니다.",
+      "갈비뼈를 과도하게 들지 않고 머리 뒤쪽으로 천천히 이동시킵니다."
+    ],
+    "commonMistakes": [
+      "어깨 가동범위를 넘기기",
+      "허리를 크게 꺾기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "lat",
+    "name": "랫 풀다운",
+    "category": "등",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "광배근",
+      "이두근"
+    ],
+    "keyPoints": [
+      "허벅지 패드를 고정하고 몸통을 안정시킵니다.",
+      "팔꿈치를 아래로 끌어내리며 손잡이를 윗가슴 방향으로 당깁니다."
+    ],
+    "commonMistakes": [
+      "목 뒤로 당기기",
+      "몸통을 크게 젖혀 반동 쓰기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "row",
+    "name": "시티드 로우",
+    "category": "등",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "광배근",
+      "등 중앙",
+      "이두근"
+    ],
+    "keyPoints": [
+      "발을 지지하고 허리를 중립으로 세웁니다.",
+      "팔꿈치를 몸 뒤쪽으로 움직인 뒤 천천히 팔을 폅니다."
+    ],
+    "commonMistakes": [
+      "허리를 앞뒤로 흔들기",
+      "어깨를 으쓱하기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "dumbbell-row",
+    "name": "원암 덤벨 로우",
+    "category": "등",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "광배근",
+      "등 중앙",
+      "이두근"
+    ],
+    "keyPoints": [
+      "한 손을 벤치에 지지하고 골반을 수평으로 둡니다.",
+      "덤벨을 골반 방향으로 당기고 통제해 내립니다."
+    ],
+    "commonMistakes": [
+      "상체를 돌려 당기기",
+      "목을 과도하게 들기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "pull-up",
+    "name": "풀업",
+    "category": "등",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "광배근",
+      "이두근"
+    ],
+    "keyPoints": [
+      "오버핸드로 바를 잡고 몸 흔들림을 줄입니다.",
+      "어깨를 안정시키며 몸을 당기고 천천히 내립니다."
+    ],
+    "commonMistakes": [
+      "반동으로 다리 차기",
+      "턱만 앞으로 내밀기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "chin-up",
+    "name": "친업",
+    "category": "등",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "광배근",
+      "이두근"
+    ],
+    "keyPoints": [
+      "손바닥이 자신을 향하도록 바를 잡습니다.",
+      "몸통을 지지하며 팔꿈치를 아래로 당겨 올라갑니다."
+    ],
+    "commonMistakes": [
+      "몸을 크게 흔들기",
+      "내려올 때 갑자기 힘 풀기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "assisted-pull-up",
+    "name": "어시스트 풀업",
+    "category": "등",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "광배근",
+      "이두근"
+    ],
+    "keyPoints": [
+      "머신 발판과 보조 중량을 확인하고 안전하게 올라섭니다.",
+      "보조를 받으며 당기고 천천히 내려옵니다."
+    ],
+    "commonMistakes": [
+      "발판에서 급하게 내리기",
+      "과소 보조로 자세 무너지기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "barbell-row",
+    "name": "바벨 로우",
+    "category": "등",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "광배근",
+      "등 중앙",
+      "몸통"
+    ],
+    "keyPoints": [
+      "무릎을 약간 굽히고 엉덩이를 뒤로 보내 상체를 기울입니다.",
+      "몸통 각도를 유지하며 바를 배 쪽으로 당깁니다."
+    ],
+    "commonMistakes": [
+      "등을 둥글게 말기",
+      "허리 반동으로 들어 올리기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "t-bar-row",
+    "name": "티바 로우",
+    "category": "등",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "광배근",
+      "등 중앙",
+      "이두근"
+    ],
+    "keyPoints": [
+      "기구를 안정시키고 손잡이를 잡아 몸통을 지지합니다.",
+      "가슴 또는 몸통 위치를 유지하며 팔꿈치를 뒤로 당깁니다."
+    ],
+    "commonMistakes": [
+      "고정되지 않은 바 사용",
+      "몸통을 튕기기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "straight-arm-pulldown",
+    "name": "스트레이트 암 풀다운",
+    "category": "등",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "광배근"
+    ],
+    "keyPoints": [
+      "높은 케이블 손잡이를 잡고 팔꿈치를 조금 굽힙니다.",
+      "팔꿈치 각도를 유지하며 손을 허벅지 방향으로 내립니다."
+    ],
+    "commonMistakes": [
+      "팔꿈치를 크게 굽혀 당기기",
+      "허리를 젖히기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "machine-row",
+    "name": "머신 로우",
+    "category": "등",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "광배근",
+      "등 중앙",
+      "이두근"
+    ],
+    "keyPoints": [
+      "좌석과 가슴 패드를 맞춰 몸통을 지지합니다.",
+      "손잡이를 당기며 팔꿈치를 뒤로 보내고 천천히 되돌립니다."
+    ],
+    "commonMistakes": [
+      "패드에서 가슴 떼기",
+      "추를 충돌시키기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "back-extension",
+    "name": "백 익스텐션",
+    "category": "등",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "척추 주변 근육",
+      "둔근",
+      "허벅지 뒤쪽"
+    ],
+    "keyPoints": [
+      "패드가 골반 접힘을 막지 않도록 위치를 맞춥니다.",
+      "엉덩이 관절에서 숙이고 몸이 일직선이 될 때까지만 폅니다."
+    ],
+    "commonMistakes": [
+      "허리를 뒤로 과도하게 꺾기",
+      "급하게 반동 주기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "shrug",
+    "name": "바벨 슈러그",
+    "category": "등",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "승모근"
+    ],
+    "keyPoints": [
+      "바를 잡고 팔은 편하게 펴고 몸통을 세웁니다.",
+      "어깨를 위로 올렸다가 천천히 내립니다."
+    ],
+    "commonMistakes": [
+      "어깨를 원으로 돌리기",
+      "목을 앞으로 내밀기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "inverted-row",
+    "name": "인버티드 로우",
+    "category": "등",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "등 중앙",
+      "광배근",
+      "이두근"
+    ],
+    "keyPoints": [
+      "고정된 바 아래에서 발과 손으로 몸을 지지합니다.",
+      "몸을 일직선으로 유지하며 가슴을 바 쪽으로 당깁니다."
+    ],
+    "commonMistakes": [
+      "고정되지 않은 바 사용",
+      "엉덩이를 처뜨리기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "conventional-deadlift",
+    "name": "컨벤셔널 데드리프트",
+    "category": "등",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "둔근",
+      "허벅지",
+      "몸통"
+    ],
+    "keyPoints": [
+      "바를 발 중앙 위에 두고 무릎과 엉덩이를 굽혀 잡습니다.",
+      "몸통을 안정시킨 채 바를 몸 가까이 두고 바닥을 밀며 일어납니다."
+    ],
+    "commonMistakes": [
+      "등을 둥글게 말기",
+      "바를 몸에서 멀리 보내기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "shoulder",
+    "name": "숄더 프레스",
+    "category": "어깨",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "어깨",
+      "삼두근"
+    ],
+    "keyPoints": [
+      "손목과 팔꿈치를 정렬하고 몸통을 안정시킵니다.",
+      "편안한 범위에서 손잡이나 덤벨을 위로 밀고 천천히 내립니다."
+    ],
+    "commonMistakes": [
+      "허리를 과도하게 젖히기",
+      "어깨 통증을 참고 밀기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "ohp",
+    "name": "오버헤드 프레스",
+    "category": "어깨",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "어깨",
+      "삼두근",
+      "몸통"
+    ],
+    "keyPoints": [
+      "서서 바를 어깨 앞에 두고 복부를 지지합니다.",
+      "바를 얼굴 앞에서 통제하며 머리 위로 밀어냅니다."
+    ],
+    "commonMistakes": [
+      "갈비뼈를 들고 허리 젖히기",
+      "바를 몸에서 멀리 밀기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "lateral-raise",
+    "name": "사이드 레터럴 레이즈",
+    "category": "어깨",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "어깨 측면"
+    ],
+    "keyPoints": [
+      "가벼운 덤벨을 잡고 팔꿈치를 약간 굽힙니다.",
+      "팔을 옆으로 천천히 들고 어깨가 편한 높이에서 멈춥니다."
+    ],
+    "commonMistakes": [
+      "어깨 으쓱하기",
+      "반동으로 덤벨 던지기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "front-raise",
+    "name": "프론트 레이즈",
+    "category": "어깨",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "어깨 전면"
+    ],
+    "keyPoints": [
+      "몸통을 고정하고 팔꿈치를 가볍게 굽힙니다.",
+      "손을 앞쪽으로 천천히 들었다가 통제해 내립니다."
+    ],
+    "commonMistakes": [
+      "허리를 뒤로 젖히기",
+      "중량을 튕겨 올리기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "rear-delt-fly",
+    "name": "리어 델트 플라이",
+    "category": "어깨",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "어깨 후면",
+      "등 중앙"
+    ],
+    "keyPoints": [
+      "상체를 지지하거나 엉덩이를 접어 기울입니다.",
+      "팔꿈치를 조금 굽힌 채 팔을 옆으로 벌립니다."
+    ],
+    "commonMistakes": [
+      "목을 젖히기",
+      "허리를 흔들어 들기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "face-pull",
+    "name": "페이스 풀",
+    "category": "어깨",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "어깨 후면",
+      "등 상부"
+    ],
+    "keyPoints": [
+      "케이블을 얼굴 높이로 맞추고 로프를 잡습니다.",
+      "몸통을 고정하고 손이 얼굴 양옆으로 오도록 당깁니다."
+    ],
+    "commonMistakes": [
+      "허리를 젖혀 당기기",
+      "손목을 꺾기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "arnold-press",
+    "name": "아놀드 프레스",
+    "category": "어깨",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "어깨",
+      "삼두근"
+    ],
+    "keyPoints": [
+      "가벼운 덤벨을 얼굴 앞에 두고 몸통을 지지합니다.",
+      "팔을 천천히 돌리며 위로 밀고 역순으로 되돌립니다."
+    ],
+    "commonMistakes": [
+      "빠르게 어깨 돌리기",
+      "통증 범위까지 내리기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "cable-lateral-raise",
+    "name": "케이블 레터럴 레이즈",
+    "category": "어깨",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "어깨 측면"
+    ],
+    "keyPoints": [
+      "낮은 케이블 손잡이를 잡고 기구 옆에 섭니다.",
+      "몸통을 고정한 채 팔을 옆으로 천천히 듭니다."
+    ],
+    "commonMistakes": [
+      "몸을 기울여 반동 쓰기",
+      "어깨를 으쓱하기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "machine-shoulder-press",
+    "name": "머신 숄더 프레스",
+    "category": "어깨",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "어깨",
+      "삼두근"
+    ],
+    "keyPoints": [
+      "좌석을 조절하고 손잡이를 어깨 높이로 맞춥니다.",
+      "등을 패드에 두고 손잡이를 위로 밀어냅니다."
+    ],
+    "commonMistakes": [
+      "허리 들기",
+      "추를 세게 내려놓기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "upright-row",
+    "name": "업라이트 로우",
+    "category": "어깨",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "어깨",
+      "승모근"
+    ],
+    "keyPoints": [
+      "가벼운 중량으로 손목을 곧게 유지합니다.",
+      "어깨가 편한 범위에서 팔꿈치를 옆으로 들며 당깁니다."
+    ],
+    "commonMistakes": [
+      "팔꿈치를 통증 범위까지 높이 들기",
+      "손목 꺾기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "reverse-pec-deck",
+    "name": "리버스 펙 덱",
+    "category": "어깨",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "어깨 후면",
+      "등 중앙"
+    ],
+    "keyPoints": [
+      "가슴을 패드에 지지하고 손잡이 높이를 맞춥니다.",
+      "팔꿈치 각도를 유지하며 양팔을 뒤쪽으로 벌립니다."
+    ],
+    "commonMistakes": [
+      "가슴을 패드에서 떼기",
+      "어깨를 으쓱하기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "curl",
+    "name": "바벨 컬",
+    "category": "팔",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "이두근"
+    ],
+    "keyPoints": [
+      "서서 팔꿈치를 몸 가까이 두고 바를 잡습니다.",
+      "상완을 고정하며 팔꿈치를 굽힌 뒤 천천히 폅니다."
+    ],
+    "commonMistakes": [
+      "허리 반동 사용",
+      "손목을 과도하게 꺾기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "hammer",
+    "name": "해머 컬",
+    "category": "팔",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "이두근",
+      "상완근",
+      "전완근"
+    ],
+    "keyPoints": [
+      "손바닥이 서로 마주 보도록 덤벨을 잡습니다.",
+      "팔꿈치를 몸 옆에 두고 천천히 굽혔다 폅니다."
+    ],
+    "commonMistakes": [
+      "어깨를 앞으로 움직이기",
+      "몸통 흔들기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "pushdown",
+    "name": "트라이셉스 푸시다운",
+    "category": "팔",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "삼두근"
+    ],
+    "keyPoints": [
+      "높은 케이블을 잡고 팔꿈치를 몸 가까이 둡니다.",
+      "상완을 고정하고 팔꿈치를 펴며 아래로 누릅니다."
+    ],
+    "commonMistakes": [
+      "상체 무게로 밀기",
+      "팔꿈치를 앞뒤로 흔들기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "alternate-curl",
+    "name": "얼터네이트 덤벨 컬",
+    "category": "팔",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "이두근"
+    ],
+    "keyPoints": [
+      "양손에 덤벨을 들고 몸통을 세웁니다.",
+      "한쪽씩 팔꿈치를 굽히며 좌우를 통제해 번갈아 움직입니다."
+    ],
+    "commonMistakes": [
+      "몸통 비틀기",
+      "내리는 팔을 급하게 떨어뜨리기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "preacher-curl",
+    "name": "프리처 컬",
+    "category": "팔",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "이두근"
+    ],
+    "keyPoints": [
+      "겨드랑이와 상완이 패드에 안정되도록 좌석을 맞춥니다.",
+      "팔꿈치를 과하게 잠그지 않고 천천히 굽혔다 폅니다."
+    ],
+    "commonMistakes": [
+      "팔을 바닥까지 급하게 펴기",
+      "패드에서 상완 떼기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "cable-curl",
+    "name": "케이블 컬",
+    "category": "팔",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "이두근"
+    ],
+    "keyPoints": [
+      "낮은 풀리 손잡이를 잡고 팔꿈치를 몸 옆에 둡니다.",
+      "몸통을 고정하고 손잡이를 위로 당깁니다."
+    ],
+    "commonMistakes": [
+      "허리를 젖혀 당기기",
+      "상완을 앞뒤로 흔들기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "concentration-curl",
+    "name": "컨센트레이션 컬",
+    "category": "팔",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "이두근"
+    ],
+    "keyPoints": [
+      "앉아서 상완을 허벅지 안쪽에 가볍게 지지합니다.",
+      "팔꿈치를 중심으로 덤벨을 천천히 들고 내립니다."
+    ],
+    "commonMistakes": [
+      "어깨를 들어올리기",
+      "몸통으로 덤벨 밀기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "skull-crusher",
+    "name": "라잉 트라이셉스 익스텐션",
+    "category": "팔",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "삼두근"
+    ],
+    "keyPoints": [
+      "벤치에 누워 가벼운 중량을 머리 위쪽에 둡니다.",
+      "상완을 안정시키고 팔꿈치를 굽혀 천천히 내렸다 폅니다."
+    ],
+    "commonMistakes": [
+      "얼굴 위에서 무거운 중량 사용",
+      "팔꿈치를 급하게 잠그기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "overhead-extension",
+    "name": "오버헤드 트라이셉스 익스텐션",
+    "category": "팔",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "삼두근"
+    ],
+    "keyPoints": [
+      "몸통을 지지하고 중량을 머리 위로 잡습니다.",
+      "어깨가 편한 위치에서 팔꿈치를 굽히고 천천히 폅니다."
+    ],
+    "commonMistakes": [
+      "허리 꺾기",
+      "목 뒤로 과도하게 내리기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "close-grip-bench",
+    "name": "클로즈 그립 벤치프레스",
+    "category": "팔",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "삼두근",
+      "가슴"
+    ],
+    "keyPoints": [
+      "너무 좁지 않은 그립으로 바를 잡고 발과 등을 지지합니다.",
+      "손목과 팔꿈치를 정렬하며 가슴 쪽으로 내리고 밀어냅니다."
+    ],
+    "commonMistakes": [
+      "양손을 과도하게 붙이기",
+      "손목을 뒤로 꺾기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "kickback",
+    "name": "덤벨 킥백",
+    "category": "팔",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "삼두근"
+    ],
+    "keyPoints": [
+      "몸통을 기울여 지지하고 상완을 몸 옆에 둡니다.",
+      "상완을 고정하며 팔꿈치를 뒤로 펴고 되돌립니다."
+    ],
+    "commonMistakes": [
+      "어깨를 흔들기",
+      "허리를 둥글게 말기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "rope-pushdown",
+    "name": "로프 푸시다운",
+    "category": "팔",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "삼두근"
+    ],
+    "keyPoints": [
+      "로프를 잡고 팔꿈치를 몸 가까이 고정합니다.",
+      "팔을 펴며 로프 끝을 자연스럽게 벌리고 천천히 되돌립니다."
+    ],
+    "commonMistakes": [
+      "몸을 눌러 반동 쓰기",
+      "손목을 과도하게 돌리기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "wrist-curl",
+    "name": "리스트 컬",
+    "category": "팔",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "전완근"
+    ],
+    "keyPoints": [
+      "앉아서 전완을 지지하고 손목만 지지대 밖에 둡니다.",
+      "가벼운 중량으로 손목을 편안한 범위에서 굽힙니다."
+    ],
+    "commonMistakes": [
+      "팔 전체 움직이기",
+      "손목을 끝 범위까지 급하게 꺾기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "bench-dip",
+    "name": "벤치 딥",
+    "category": "팔",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "삼두근",
+      "전면 어깨"
+    ],
+    "keyPoints": [
+      "움직이지 않는 벤치에 손을 놓고 발을 지지합니다.",
+      "엉덩이를 벤치 가까이 두고 어깨가 편한 범위만 낮춥니다."
+    ],
+    "commonMistakes": [
+      "어깨를 깊게 내려 늘리기",
+      "벤치에서 몸을 멀리 보내기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
   },
   {
     "exerciseId": "squat",
-    "name": "스쿼트",
+    "name": "바벨 스쿼트",
+    "category": "하체",
     "mediaUrl": null,
     "mediaType": null,
+    "mediaAttribution": null,
     "targetMuscles": [
-      "허벅지",
+      "대퇴사두근",
       "둔근"
     ],
     "keyPoints": [
-      "발바닥을 지지하고 무릎을 발 방향으로 움직입니다.",
-      "상체를 안정시킨 채 편안한 범위에서 앉고 일어납니다."
+      "안전바 높이를 맞추고 바를 안정적으로 지지합니다.",
+      "무릎을 발 방향으로 움직이며 편안한 깊이로 앉고 일어납니다."
     ],
     "commonMistakes": [
       "무릎을 안으로 모으기",
-      "발뒤꿈치 들기"
+      "무리한 중량에서 발뒤꿈치 들기"
     ],
-    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
     "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
       "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
-    ],
-    "mediaAttribution": null
+    ]
   },
   {
     "exerciseId": "deadlift",
-    "name": "데드리프트",
+    "name": "루마니안 데드리프트",
+    "category": "하체",
     "mediaUrl": null,
     "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "허벅지 뒤쪽",
+      "둔근"
+    ],
+    "keyPoints": [
+      "서 있는 자세에서 무릎을 약간 굽히고 엉덩이를 뒤로 보냅니다.",
+      "바를 몸 가까이 내리되 허리를 둥글게 만들지 않는 범위에서 되돌립니다."
+    ],
+    "commonMistakes": [
+      "매회 바를 바닥에 닿게 강요하기",
+      "무릎을 과도하게 굽혀 스쿼트처럼 하기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "leg-press",
+    "name": "레그 프레스",
+    "category": "하체",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "대퇴사두근",
+      "둔근"
+    ],
+    "keyPoints": [
+      "등과 골반을 패드에 지지하고 발판에 발을 둡니다.",
+      "골반이 말리지 않는 범위에서 무릎을 굽혔다 밀어냅니다."
+    ],
+    "commonMistakes": [
+      "무릎을 세게 잠그기",
+      "골반을 패드에서 들기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "leg-curl",
+    "name": "레그 컬",
+    "category": "하체",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "허벅지 뒤쪽"
+    ],
+    "keyPoints": [
+      "무릎과 기구 회전축을 맞추고 패드를 고정합니다.",
+      "골반을 지지하며 무릎을 천천히 굽히고 폅니다."
+    ],
+    "commonMistakes": [
+      "허리를 젖히기",
+      "반동으로 패드 차기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "leg-extension",
+    "name": "레그 익스텐션",
+    "category": "하체",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "대퇴사두근"
+    ],
+    "keyPoints": [
+      "무릎 축과 패드를 맞추고 등을 지지합니다.",
+      "무릎을 천천히 펴고 통제하며 되돌립니다."
+    ],
+    "commonMistakes": [
+      "패드를 급하게 차기",
+      "엉덩이를 좌석에서 들기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "calf-raise",
+    "name": "카프 레이즈",
+    "category": "하체",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "종아리"
+    ],
+    "keyPoints": [
+      "안정적인 지지대를 잡고 발 앞부분으로 지지합니다.",
+      "발뒤꿈치를 천천히 들었다가 내립니다."
+    ],
+    "commonMistakes": [
+      "발목을 안팎으로 꺾기",
+      "반동으로 튀어 오르기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "front-squat",
+    "name": "프론트 스쿼트",
+    "category": "하체",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "대퇴사두근",
+      "둔근",
+      "몸통"
+    ],
+    "keyPoints": [
+      "가벼운 바를 어깨 앞쪽에 안정시키고 팔꿈치를 지지합니다.",
+      "몸통을 세워 무릎을 발 방향으로 움직이며 앉습니다."
+    ],
+    "commonMistakes": [
+      "바를 손목만으로 지탱하기",
+      "팔꿈치를 급하게 떨어뜨리기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "goblet-squat",
+    "name": "고블릿 스쿼트",
+    "category": "하체",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "대퇴사두근",
+      "둔근"
+    ],
+    "keyPoints": [
+      "덤벨이나 케틀벨을 가슴 앞에 가까이 잡습니다.",
+      "발바닥을 지지하며 엉덩이를 낮췄다가 일어납니다."
+    ],
+    "commonMistakes": [
+      "중량을 몸에서 멀리 두기",
+      "무릎을 안으로 모으기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "bulgarian-split-squat",
+    "name": "불가리안 스플릿 스쿼트",
+    "category": "하체",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "대퇴사두근",
+      "둔근"
+    ],
+    "keyPoints": [
+      "뒤발을 낮고 안정된 지지대에 놓고 앞발 거리를 맞춥니다.",
+      "앞발로 지지하며 몸을 낮췄다가 밀어 올립니다."
+    ],
+    "commonMistakes": [
+      "과도하게 높은 지지대 사용",
+      "앞 무릎을 안으로 꺾기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "lunge",
+    "name": "워킹 런지",
+    "category": "하체",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "대퇴사두근",
+      "둔근"
+    ],
+    "keyPoints": [
+      "앞쪽 공간을 확보하고 적당한 보폭으로 내딛습니다.",
+      "무릎을 발 방향으로 굽혔다가 앞발로 밀며 다음 걸음을 옮깁니다."
+    ],
+    "commonMistakes": [
+      "너무 좁은 좌우 발 간격",
+      "착지 때 무릎 안쪽 붕괴"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "hip-thrust",
+    "name": "힙 쓰러스트",
+    "category": "하체",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
     "targetMuscles": [
       "둔근",
       "허벅지 뒤쪽"
     ],
     "keyPoints": [
-      "척추를 안정시키고 엉덩이를 뒤로 움직입니다.",
-      "기구를 몸 가까이 유지하며 천천히 일어납니다."
+      "등 상부를 고정 벤치에 대고 발을 지지합니다.",
+      "복부를 안정시키며 골반을 올리고 허리를 꺾지 않고 내립니다."
     ],
     "commonMistakes": [
-      "등을 둥글게 말기",
-      "반동으로 들어 올리기"
+      "목을 뒤로 젖히기",
+      "허리 과신전으로 높이 올리기"
     ],
-    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
     "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
       "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
-    ],
-    "mediaAttribution": null
+    ]
   },
   {
-    "exerciseId": "leg-press",
-    "name": "레그프레스",
+    "exerciseId": "hack-squat",
+    "name": "핵 스쿼트",
+    "category": "하체",
     "mediaUrl": null,
     "mediaType": null,
+    "mediaAttribution": null,
     "targetMuscles": [
-      "허벅지",
+      "대퇴사두근",
       "둔근"
     ],
     "keyPoints": [
-      "등과 골반을 패드에 지지합니다.",
-      "무릎을 발 방향으로 굽히고 천천히 밀어냅니다."
+      "어깨와 등을 패드에 지지하고 안전장치를 확인합니다.",
+      "발바닥을 유지하며 슬레드를 천천히 내리고 밀어냅니다."
     ],
     "commonMistakes": [
-      "골반을 패드에서 들기",
-      "무릎을 거칠게 잠그기"
+      "안전장치 확인 없이 시작하기",
+      "골반이 들릴 만큼 깊게 내리기"
     ],
-    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
     "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
       "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
-    ],
-    "mediaAttribution": null
+    ]
   },
   {
-    "exerciseId": "leg-curl",
-    "name": "레그컬",
+    "exerciseId": "sumo-deadlift",
+    "name": "스모 데드리프트",
+    "category": "하체",
     "mediaUrl": null,
     "mediaType": null,
+    "mediaAttribution": null,
     "targetMuscles": [
+      "둔근",
+      "허벅지",
+      "내전근"
+    ],
+    "keyPoints": [
+      "넓은 발 간격과 편안한 발끝 방향으로 바를 잡습니다.",
+      "무릎을 발 방향으로 벌리며 바를 몸 가까이 들어 올립니다."
+    ],
+    "commonMistakes": [
+      "무릎을 안으로 모으기",
+      "허리를 둥글게 말기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "hip-abduction",
+    "name": "힙 어브덕션",
+    "category": "하체",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "둔근",
+      "엉덩이 측면"
+    ],
+    "keyPoints": [
+      "머신 좌석과 다리 패드를 맞추고 몸통을 고정합니다.",
+      "양다리를 통제 가능한 범위에서 벌리고 되돌립니다."
+    ],
+    "commonMistakes": [
+      "상체를 튕겨 벌리기",
+      "관절 끝 범위까지 억지로 벌리기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "hip-adduction",
+    "name": "힙 어덕션",
+    "category": "하체",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "허벅지 안쪽"
+    ],
+    "keyPoints": [
+      "다리 패드를 편안한 시작 각도로 맞춥니다.",
+      "몸통을 고정하고 양다리를 천천히 모읍니다."
+    ],
+    "commonMistakes": [
+      "너무 넓게 벌려 시작하기",
+      "추를 충돌시키기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "step-up",
+    "name": "스텝업",
+    "category": "하체",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "대퇴사두근",
+      "둔근"
+    ],
+    "keyPoints": [
+      "낮고 움직이지 않는 발판에 발 전체를 올립니다.",
+      "위쪽 다리로 밀어 올라간 뒤 통제하며 내려옵니다."
+    ],
+    "commonMistakes": [
+      "발끝만 발판에 걸치기",
+      "뒤쪽 발로 과하게 뛰어오르기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "glute-bridge",
+    "name": "글루트 브리지",
+    "category": "하체",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "둔근",
       "허벅지 뒤쪽"
     ],
     "keyPoints": [
-      "기구 회전축과 무릎 위치를 맞춥니다.",
-      "골반을 지지하며 무릎을 천천히 굽힙니다."
+      "누워 무릎을 굽히고 발을 바닥에 둡니다.",
+      "복부를 지지하며 골반을 올렸다 천천히 내립니다."
     ],
     "commonMistakes": [
-      "허리와 골반 들기",
-      "반동으로 패드 당기기"
+      "허리를 과도하게 꺾기",
+      "발로 지지하지 않고 목에 힘주기"
     ],
-    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
     "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
       "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "air-squat",
+    "name": "맨몸 스쿼트",
+    "category": "하체",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "대퇴사두근",
+      "둔근"
     ],
-    "mediaAttribution": null
+    "keyPoints": [
+      "발바닥을 바닥에 두고 편안한 발 간격을 잡습니다.",
+      "무릎을 발 방향으로 보내며 앉았다가 일어납니다."
+    ],
+    "commonMistakes": [
+      "발뒤꿈치 들기",
+      "균형을 잃을 깊이까지 억지로 앉기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
   },
   {
     "exerciseId": "plank",
     "name": "플랭크",
+    "category": "복근",
     "mediaUrl": null,
     "mediaType": null,
+    "mediaAttribution": null,
     "targetMuscles": [
       "몸통 안정화 근육"
     ],
     "keyPoints": [
-      "팔꿈치를 어깨 아래에 두고 몸을 안정시킵니다.",
+      "팔꿈치를 어깨 아래에 두고 몸을 길게 정렬합니다.",
       "허리가 처지지 않도록 지지하며 자연스럽게 호흡합니다."
     ],
     "commonMistakes": [
       "숨 참기",
       "허리를 처뜨리기"
     ],
-    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
     "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
       "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
-    ],
-    "mediaAttribution": null
+    ]
   },
   {
-    "exerciseId": "pushdown",
-    "name": "푸시다운",
+    "exerciseId": "crunch",
+    "name": "크런치",
+    "category": "복근",
     "mediaUrl": null,
     "mediaType": null,
+    "mediaAttribution": null,
     "targetMuscles": [
-      "삼두근"
+      "복직근"
     ],
     "keyPoints": [
-      "팔꿈치를 몸 가까이 두고 상체를 안정시킵니다.",
-      "팔꿈치를 중심으로 손잡이를 천천히 밀어냅니다."
+      "누워 무릎을 굽히고 턱을 과도하게 당기지 않습니다.",
+      "갈비뼈를 골반 쪽으로 가까이하며 어깨를 조금 들었다 내립니다."
     ],
     "commonMistakes": [
-      "상체를 흔들기",
-      "손목을 과도하게 꺾기"
+      "손으로 목 당기기",
+      "상체 전체를 크게 일으키기"
     ],
-    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
     "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
       "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
-    ],
-    "mediaAttribution": null
+    ]
   },
   {
-    "exerciseId": "fly",
-    "name": "플라이",
+    "exerciseId": "hanging-leg-raise",
+    "name": "행잉 레그 레이즈",
+    "category": "복근",
     "mediaUrl": null,
     "mediaType": null,
+    "mediaAttribution": null,
     "targetMuscles": [
+      "복근",
+      "고관절 굽힘근"
+    ],
+    "keyPoints": [
+      "튼튼한 바를 잡고 어깨와 몸 흔들림을 안정시킵니다.",
+      "반동 없이 무릎이나 다리를 들어 올렸다 천천히 내립니다."
+    ],
+    "commonMistakes": [
+      "허리를 꺾으며 흔들기",
+      "그립이 풀릴 때까지 버티기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "lying-leg-raise",
+    "name": "레그 레이즈",
+    "category": "복근",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "복근",
+      "고관절 굽힘근"
+    ],
+    "keyPoints": [
+      "바닥에 누워 몸통을 지지합니다.",
+      "허리가 과도하게 뜨지 않는 범위에서 다리를 내리고 올립니다."
+    ],
+    "commonMistakes": [
+      "허리가 뜨는데 다리를 더 낮추기",
+      "급하게 다리 떨어뜨리기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "russian-twist",
+    "name": "러시안 트위스트",
+    "category": "복근",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "복사근",
+      "몸통"
+    ],
+    "keyPoints": [
+      "앉아서 가슴을 펴고 발을 안정적으로 지지합니다.",
+      "가벼운 중량으로 편안한 범위에서 몸통을 좌우로 움직입니다."
+    ],
+    "commonMistakes": [
+      "허리를 둥글게 말기",
+      "속도로 크게 비틀기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "side-plank",
+    "name": "사이드 플랭크",
+    "category": "복근",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "복사근",
+      "몸통",
+      "둔근"
+    ],
+    "keyPoints": [
+      "팔꿈치를 어깨 아래에 두고 옆으로 지지합니다.",
+      "골반이 처지지 않도록 몸을 정렬하며 호흡합니다."
+    ],
+    "commonMistakes": [
+      "어깨가 귀 쪽으로 무너지기",
+      "허리와 골반 회전"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "ab-wheel",
+    "name": "앱 롤아웃",
+    "category": "복근",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "복근",
+      "몸통"
+    ],
+    "keyPoints": [
+      "무릎을 지지하고 바퀴를 어깨 아래에 둡니다.",
+      "허리를 꺾지 않는 짧은 범위로 굴린 뒤 되돌립니다."
+    ],
+    "commonMistakes": [
+      "복부 지지 없이 멀리 굴리기",
+      "허리를 처뜨리기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "cable-crunch",
+    "name": "케이블 크런치",
+    "category": "복근",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "복직근"
+    ],
+    "keyPoints": [
+      "무릎을 지지하고 로프를 머리 양옆에 둡니다.",
+      "팔로 잡아당기지 않고 갈비뼈를 골반 쪽으로 가까이합니다."
+    ],
+    "commonMistakes": [
+      "엉덩이만 뒤로 빼기",
+      "목과 팔 힘으로 당기기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "dead-bug",
+    "name": "데드버그",
+    "category": "복근",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "몸통 안정화 근육"
+    ],
+    "keyPoints": [
+      "누워 팔과 무릎을 들고 몸통을 안정시킵니다.",
+      "반대쪽 팔과 다리를 편안한 범위까지 뻗었다 되돌립니다."
+    ],
+    "commonMistakes": [
+      "허리가 뜨도록 멀리 뻗기",
+      "호흡 멈추기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "bicycle-crunch",
+    "name": "바이시클 크런치",
+    "category": "복근",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "복직근",
+      "복사근"
+    ],
+    "keyPoints": [
+      "누워 목에 힘을 빼고 몸통을 지지합니다.",
+      "반대쪽 무릎과 몸통을 천천히 교차하며 움직입니다."
+    ],
+    "commonMistakes": [
+      "목을 손으로 잡아당기기",
+      "속도로만 다리 차기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "hollow-hold",
+    "name": "할로우 홀드",
+    "category": "복근",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "복근",
+      "몸통"
+    ],
+    "keyPoints": [
+      "누워 갈비뼈와 골반을 안정시키고 짧은 지렛대부터 시작합니다.",
+      "허리가 과하게 뜨지 않는 범위에서 팔다리를 들고 호흡합니다."
+    ],
+    "commonMistakes": [
+      "허리가 뜨는데 다리 낮추기",
+      "목에 힘을 과도하게 주기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "burpee",
+    "name": "버피",
+    "category": "유산소",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "전신",
+      "다리",
       "가슴"
     ],
     "keyPoints": [
-      "등을 지지하고 팔꿈치를 가볍게 굽힙니다.",
-      "편안한 범위에서 팔을 모았다가 천천히 엽니다."
+      "미끄럽지 않은 바닥에서 손을 짚고 다리를 뒤로 보냅니다.",
+      "몸통을 지지한 뒤 발을 가져오고 통제 가능한 속도로 일어납니다."
     ],
     "commonMistakes": [
-      "어깨를 과도하게 뒤로 벌리기",
-      "팔을 세게 튕기기"
+      "허리 처뜨리기",
+      "피로 상태에서 급하게 착지하기"
     ],
-    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
     "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
       "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
-    ],
-    "mediaAttribution": null
+    ]
   },
   {
-    "exerciseId": "incline",
-    "name": "인클라인 프레스",
+    "exerciseId": "mountain-climber",
+    "name": "마운틴 클라이머",
+    "category": "유산소",
     "mediaUrl": null,
     "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "몸통",
+      "다리",
+      "어깨"
+    ],
+    "keyPoints": [
+      "손을 어깨 아래에 두고 플랭크 자세를 만듭니다.",
+      "골반 흔들림을 줄이며 무릎을 번갈아 앞으로 가져옵니다."
+    ],
+    "commonMistakes": [
+      "엉덩이를 과하게 들기",
+      "어깨가 손 뒤로 무너지기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "jumping-jack",
+    "name": "점핑잭",
+    "category": "유산소",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "전신",
+      "종아리"
+    ],
+    "keyPoints": [
+      "주변 공간을 확보하고 무릎을 부드럽게 둡니다.",
+      "팔과 다리를 벌렸다 모으며 조용히 착지합니다."
+    ],
+    "commonMistakes": [
+      "무릎을 뻣뻣하게 잠그기",
+      "미끄러운 바닥에서 뛰기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "kettlebell-swing",
+    "name": "케틀벨 스윙",
+    "category": "유산소",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "둔근",
+      "허벅지 뒤쪽",
+      "몸통"
+    ],
+    "keyPoints": [
+      "엉덩이를 뒤로 접고 케틀벨을 다리 사이로 보냅니다.",
+      "엉덩이를 펴는 힘으로 벨을 보내고 몸통을 안정시킵니다."
+    ],
+    "commonMistakes": [
+      "팔로 벨 끌어올리기",
+      "허리 젖혀 마무리하기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "rowing-machine",
+    "name": "로잉 머신",
+    "category": "유산소",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "다리",
+      "등",
+      "팔"
+    ],
+    "keyPoints": [
+      "발 스트랩을 맞추고 몸통을 안정시킵니다.",
+      "다리 밀기 뒤 몸통과 팔을 연결하고 복귀는 팔부터 부드럽게 합니다."
+    ],
+    "commonMistakes": [
+      "처음부터 팔로만 당기기",
+      "복귀 때 무릎을 급하게 접기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "jump-rope",
+    "name": "줄넘기",
+    "category": "유산소",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "종아리",
+      "다리",
+      "전신"
+    ],
+    "keyPoints": [
+      "줄 길이를 맞추고 충분한 공간을 확보합니다.",
+      "손목으로 줄을 돌리며 낮고 부드럽게 뛰어넘습니다."
+    ],
+    "commonMistakes": [
+      "높이 뛰어 강하게 착지하기",
+      "어깨 전체로 줄 휘두르기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "box-jump",
+    "name": "박스 점프",
+    "category": "유산소",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "둔근",
+      "허벅지",
+      "종아리"
+    ],
+    "keyPoints": [
+      "낮고 안정적인 박스를 선택하고 착지 공간을 확보합니다.",
+      "발 전체로 부드럽게 착지한 뒤 뛰어내리지 말고 내려옵니다."
+    ],
+    "commonMistakes": [
+      "너무 높은 박스 선택",
+      "피로 상태에서 발끝만 걸치기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "assault-bike",
+    "name": "어썰트 바이크",
+    "category": "유산소",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "다리",
+      "팔",
+      "전신"
+    ],
+    "keyPoints": [
+      "안장 높이를 맞추고 손잡이를 안정적으로 잡습니다.",
+      "팔과 다리를 함께 사용하며 통제 가능한 속도로 페달을 돌립니다."
+    ],
+    "commonMistakes": [
+      "상체를 과도하게 흔들기",
+      "갑자기 최대 강도로 시작하기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "thruster",
+    "name": "스러스터",
+    "category": "유산소",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "허벅지",
+      "둔근",
+      "어깨",
+      "삼두근"
+    ],
+    "keyPoints": [
+      "가벼운 중량을 어깨 앞에 두고 발을 지지합니다.",
+      "스쿼트에서 일어나며 중량을 위로 밀고 통제해 되돌립니다."
+    ],
+    "commonMistakes": [
+      "허리 젖혀 중량 밀기",
+      "스쿼트 균형 잃기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "battle-rope",
+    "name": "배틀 로프",
+    "category": "유산소",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
+    "targetMuscles": [
+      "어깨",
+      "팔",
+      "다리",
+      "몸통"
+    ],
+    "keyPoints": [
+      "로프 고정 상태와 주변 공간을 확인하고 무릎을 약간 굽힙니다.",
+      "몸통을 안정시키며 팔을 번갈아 움직여 파동을 만듭니다."
+    ],
+    "commonMistakes": [
+      "어깨에 과도한 힘주기",
+      "허리를 둥글게 말고 버티기"
+    ],
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
+    "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
+      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
+    ]
+  },
+  {
+    "exerciseId": "bench-press",
+    "name": "벤치프레스",
+    "category": "가슴",
+    "mediaUrl": null,
+    "mediaType": null,
+    "mediaAttribution": null,
     "targetMuscles": [
       "가슴",
       "삼두근"
     ],
     "keyPoints": [
-      "경사 벤치에 등을 안정적으로 지지합니다.",
-      "손목을 곧게 유지하며 천천히 밀고 내립니다."
+      "벤치에 등을 지지하고 발을 바닥에 고정합니다.",
+      "바를 가슴 쪽으로 천천히 내리고 손목과 팔꿈치를 정렬해 밀어냅니다."
     ],
     "commonMistakes": [
-      "허리를 과도하게 꺾기",
-      "반동으로 밀기"
+      "바를 가슴에서 튕기기",
+      "보조자 없이 무리한 중량 시도"
     ],
-    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
+    "safetyNotice": "통증·어지럼증·가슴 불편감이 있으면 즉시 중단하세요. 기구 설정과 동작은 현장 지도자에게 확인하고, 가벼운 강도와 편안한 가동범위부터 시작하세요.",
     "sources": [
+      "https://www.nasm.org/resource-center/exercise-library",
       "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
-    ],
-    "mediaAttribution": null
-  },
-  {
-    "exerciseId": "shoulder",
-    "name": "숄더 프레스",
-    "mediaUrl": null,
-    "mediaType": null,
-    "targetMuscles": [
-      "어깨",
-      "삼두근"
-    ],
-    "keyPoints": [
-      "몸통을 안정시키고 팔꿈치와 손목을 정렬합니다.",
-      "통제 가능한 범위에서 천천히 밀고 내립니다."
-    ],
-    "commonMistakes": [
-      "허리를 과도하게 젖히기",
-      "어깨를 급하게 움직이기"
-    ],
-    "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
-    "sources": [
-      "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
-    ],
-    "mediaAttribution": null
+    ]
   }
 ]
