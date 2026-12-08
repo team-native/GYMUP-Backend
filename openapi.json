@@ -7,8 +7,12 @@
   },
   "servers": [
     {
+      "url": "https://native-gymup.https.gsmsv.site",
+      "description": "운영: 독립 DB, production 인증"
+    },
+    {
       "url": "https://gymup-dev.https.gsmsv.site",
-      "description": "개발·스테이징 검증 서버 (development)"
+      "description": "개발/검증"
     }
   ],
   "security": [
@@ -568,6 +572,18 @@
           },
           "safetyNotice": {
             "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "가슴",
+              "등",
+              "어깨",
+              "팔",
+              "하체",
+              "복근",
+              "유산소"
+            ]
           }
         }
       }
@@ -2529,7 +2545,7 @@
           "GUIDE"
         ],
         "summary": "운동 자세 가이드 조회",
-        "description": "등록된 11개 운동 ID의 한국어 텍스트 가이드. 확인된 공개 시범 영상이 있는 항목은 mediaUrl을 제공하고 없으면 mediaUrl/mediaType=null. 텍스트 가이드가 있으면 guideAvailable=true이다. 미등록 ID만 GUIDE_NOT_FOUND.",
+        "description": "앱 공식 93개 운동 ID와 과거 bench-press 별칭의 한국어 텍스트 가이드를 제공한다. targetMuscles/keyPoints/commonMistakes/safetyNotice를 포함한다. 검증된 GYMUP 전용 영상이 게시된 경우 mediaUrl과 mediaAttribution=GYMUP, 미등록 시 mediaUrl/mediaType/mediaAttribution=null. 미등록 커스텀 ID는 GUIDE_NOT_FOUND.",
         "operationId": "get_api_v1_exercises_exerciseId_guide",
         "parameters": [
           {
