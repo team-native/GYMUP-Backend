@@ -73,3 +73,8 @@
 - 93개 목록/필수 내용/표시명/알 수 없는 ID, 파일 없을 때 mediaUrl=null 및 전용 파일 존재 시 GYMUP URL/attribution 회귀 테스트 추가. Docker test bootJar 통과.
 - 영상 게시 도구는 VM의 격리 임시 경로에서 2초 영상 거부/6초 16:9 H.264 영상 허용·원자적 게시 검증. 합성 테스트 영상은 실제 공개 경로에 게시하지 않음.
 - 실제 운영 HTTPS native-gymup → 내부 8080으로 수정 후 외부 health 200, database ok 확인. 개발 주소는 그대로 유지.
+
+- tests/exercise_catalog_contracts.py를 외부 개발 및 운영 HTTPS에서 각각 실행해 공식 93개 전부의 ID/정확한 이름/필수 가이드 내용/guideAvailable=true와 영상 미등록 null을 확인. bench-press 별칭과 미등록 404도 검증함.
+- 운영 검증용 무작위 계정은 테스트 후 로그아웃하고 해당 계정의 refresh/session/account 행만 제거함.
+- 최종 문서 포함 이미지 test bootJar 통과 및 운영/개발 재기동. 두 host의 OpenAPI JSON이 최종 소스와 정확히 일치하며 health/DB 정상, 운영 dev-token 404 확인.
+- 최종 운영 로컬 백업 추가 생성 확인. 전용 실제 영상은 아직 미수신이며 테스트 영상은 공개하지 않음.
