@@ -2,8 +2,8 @@
   {
     "exerciseId": "bench-press",
     "name": "벤치프레스",
-    "mediaUrl": "https://archive.org/download/MITPE.720S06/bench_press_first_view-220k.mp4",
-    "mediaType": "video/mp4",
+    "mediaUrl": null,
+    "mediaType": null,
     "targetMuscles": [
       "가슴",
       "삼두근"
@@ -18,16 +18,15 @@
     ],
     "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
     "sources": [
-      "https://ocw.mit.edu/courses/pe-720-weight-training-spring-2006/pages/video/",
       "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
     ],
-    "mediaAttribution": "MIT OpenCourseWare, PE.720 Weight Training (Spring 2006), linked demonstration video"
+    "mediaAttribution": null
   },
   {
     "exerciseId": "bench",
     "name": "벤치프레스",
-    "mediaUrl": "https://archive.org/download/MITPE.720S06/bench_press_first_view-220k.mp4",
-    "mediaType": "video/mp4",
+    "mediaUrl": null,
+    "mediaType": null,
     "targetMuscles": [
       "가슴",
       "삼두근"
@@ -42,16 +41,15 @@
     ],
     "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
     "sources": [
-      "https://ocw.mit.edu/courses/pe-720-weight-training-spring-2006/pages/video/",
       "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
     ],
-    "mediaAttribution": "MIT OpenCourseWare, PE.720 Weight Training (Spring 2006), linked demonstration video"
+    "mediaAttribution": null
   },
   {
     "exerciseId": "squat",
     "name": "스쿼트",
-    "mediaUrl": "https://archive.org/download/MITPE.720S06/squat_first_view-220k.mp4",
-    "mediaType": "video/mp4",
+    "mediaUrl": null,
+    "mediaType": null,
     "targetMuscles": [
       "허벅지",
       "둔근"
@@ -66,10 +64,9 @@
     ],
     "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
     "sources": [
-      "https://ocw.mit.edu/courses/pe-720-weight-training-spring-2006/pages/video/",
       "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
     ],
-    "mediaAttribution": "MIT OpenCourseWare, PE.720 Weight Training (Spring 2006), linked demonstration video"
+    "mediaAttribution": null
   },
   {
     "exerciseId": "deadlift",
@@ -97,8 +94,8 @@
   {
     "exerciseId": "leg-press",
     "name": "레그프레스",
-    "mediaUrl": "https://archive.org/download/MITPE.720S06/leg_press-220k.mp4",
-    "mediaType": "video/mp4",
+    "mediaUrl": null,
+    "mediaType": null,
     "targetMuscles": [
       "허벅지",
       "둔근"
@@ -113,16 +110,15 @@
     ],
     "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
     "sources": [
-      "https://ocw.mit.edu/courses/pe-720-weight-training-spring-2006/pages/video/",
       "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
     ],
-    "mediaAttribution": "MIT OpenCourseWare, PE.720 Weight Training (Spring 2006), linked demonstration video"
+    "mediaAttribution": null
   },
   {
     "exerciseId": "leg-curl",
     "name": "레그컬",
-    "mediaUrl": "https://archive.org/download/MITPE.720S06/leg_curl-220k.mp4",
-    "mediaType": "video/mp4",
+    "mediaUrl": null,
+    "mediaType": null,
     "targetMuscles": [
       "허벅지 뒤쪽"
     ],
@@ -136,10 +132,9 @@
     ],
     "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
     "sources": [
-      "https://ocw.mit.edu/courses/pe-720-weight-training-spring-2006/pages/video/",
       "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
     ],
-    "mediaAttribution": "MIT OpenCourseWare, PE.720 Weight Training (Spring 2006), linked demonstration video"
+    "mediaAttribution": null
   },
   {
     "exerciseId": "plank",
@@ -166,8 +161,8 @@
   {
     "exerciseId": "pushdown",
     "name": "푸시다운",
-    "mediaUrl": "https://archive.org/download/MITPE.720S06/tricep_pushdown-220k.mp4",
-    "mediaType": "video/mp4",
+    "mediaUrl": null,
+    "mediaType": null,
     "targetMuscles": [
       "삼두근"
     ],
@@ -181,16 +176,15 @@
     ],
     "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
     "sources": [
-      "https://ocw.mit.edu/courses/pe-720-weight-training-spring-2006/pages/video/",
       "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
     ],
-    "mediaAttribution": "MIT OpenCourseWare, PE.720 Weight Training (Spring 2006), linked demonstration video"
+    "mediaAttribution": null
   },
   {
     "exerciseId": "fly",
     "name": "플라이",
-    "mediaUrl": "https://archive.org/download/MITPE.720S06/chest_flies-220k.mp4",
-    "mediaType": "video/mp4",
+    "mediaUrl": null,
+    "mediaType": null,
     "targetMuscles": [
       "가슴"
     ],
@@ -204,16 +198,15 @@
     ],
     "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
     "sources": [
-      "https://ocw.mit.edu/courses/pe-720-weight-training-spring-2006/pages/video/",
       "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
     ],
-    "mediaAttribution": "MIT OpenCourseWare, PE.720 Weight Training (Spring 2006), linked demonstration video"
+    "mediaAttribution": null
   },
   {
     "exerciseId": "incline",
     "name": "인클라인 프레스",
-    "mediaUrl": "https://archive.org/download/MITPE.720S06/incline_bench_press_first_view-220k.mp4",
-    "mediaType": "video/mp4",
+    "mediaUrl": null,
+    "mediaType": null,
     "targetMuscles": [
       "가슴",
       "삼두근"
@@ -228,10 +221,9 @@
     ],
     "safetyNotice": "기구 설정과 동작은 현장 지도자에게 확인하고, 통증이나 어지럼증이 있으면 중단하세요.",
     "sources": [
-      "https://ocw.mit.edu/courses/pe-720-weight-training-spring-2006/pages/video/",
       "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/"
     ],
-    "mediaAttribution": "MIT OpenCourseWare, PE.720 Weight Training (Spring 2006), linked demonstration video"
+    "mediaAttribution": null
   },
   {
     "exerciseId": "shoulder",
