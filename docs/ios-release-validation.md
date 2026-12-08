@@ -65,3 +65,11 @@
 - 11개 등록 운동 ID 모두 guide 200·텍스트 필드 비어 있지 않음·guideAvailable=true 일치. 미등록 ID만 404/false.
 - 7개 고유 시범 영상 URL 모두 HTTPS Range 요청 206/video/mp4 확인. bench 별칭 포함 8개 ID에 영상 제공, 나머지 3개 ID는 텍스트 가이드만 제공(mediaUrl=null).
 - 배포 워커 두 Python 소스의 SHA-256이 로컬 코드와 일치. 외부 OpenAPI와 저장소 JSON 일치. 최종 작업 상태는 COMPLETED/FAILED로 종료됐고 QUEUED/PROCESSING 누적 없음.
+
+## 공식 93개 ID 및 운영 HTTPS 수정 (2026-12-08)
+
+- 사용자 제공 93개 고유 ID를 카탈로그로 저장. 별도 bench-press 호환 별칭 포함 서버 가이드는 94개.
+- 이름 없는 운동 기록 표시명도 동일한 목록으로 통일. deadlift/incline/fly의 잘못된 기존 해석 수정.
+- 93개 목록/필수 내용/표시명/알 수 없는 ID, 파일 없을 때 mediaUrl=null 및 전용 파일 존재 시 GYMUP URL/attribution 회귀 테스트 추가. Docker test bootJar 통과.
+- 영상 게시 도구는 VM의 격리 임시 경로에서 2초 영상 거부/6초 16:9 H.264 영상 허용·원자적 게시 검증. 합성 테스트 영상은 실제 공개 경로에 게시하지 않음.
+- 실제 운영 HTTPS native-gymup → 내부 8080으로 수정 후 외부 health 200, database ok 확인. 개발 주소는 그대로 유지.
