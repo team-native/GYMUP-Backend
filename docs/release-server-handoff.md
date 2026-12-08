@@ -2,7 +2,7 @@
 
 ## 주소와 환경
 
-운영 예정 HTTPS: https://native-gymup.https.gsmsv.site (GSMSV 등록과 검증 완료 후 사용)
+운영 HTTPS: https://native-gymup.https.gsmsv.site (외부 health 검증 완료)
 개발 HTTPS: https://gymup-dev.https.gsmsv.site
 운영 내부 포트: 8080 / 개발 내부 포트: 8000
 운영은 별도 Compose 프로젝트 gymup-production으로 DB·미디어 볼륨·JWT 비밀값·계정을 분리한다. 동일 VM이므로 물리 장애 격리는 아니다.
@@ -19,7 +19,7 @@ GET /api/v1/exercises/{exerciseId}/previous-record:
 ## 전용 영상 업로드 준비
 
 MIT 영상 링크는 제거하고 전용 영상이 검증될 때까지 mediaUrl/mediaAttribution=null로 제공한다.
-93개 정확한 ID 목록은 아직 전달되지 않아 ID를 임의 생성하지 않는다.
+93개 정확한 ID 목록을 수신했으며 spec/exercise-catalog.json으로 관리한다.
 S3 계정/버킷이 아직 제공되지 않아 현재 사용할 수 있는 방법은 VM SFTP 업로드다.
 접속: ubuntu@ssh.gsmsv.site, SSH 포트 24132. 비밀번호는 별도 전달받은 기존 값 사용.
 파일명: <exerciseId>.mp4. 권장 5~8초, 16:9, H.264/AAC MP4. 원본 권리와 재배포 허용을 확인한 GYMUP 전용 영상만 전달한다.
@@ -40,11 +40,11 @@ S3 계정/버킷이 아직 제공되지 않아 현재 사용할 수 있는 방�
 ## 확인된 배포 상태 (2026-12-08)
 
 운영 Compose 프로젝트와 별도 DB·미디어·JWT 비밀값 기동 완료. 내부 포트 8080 health/DB 정상, dev-token 404, 운영 계정 0개 확인. 개발 서버는 기존 8000 유지.
-운영 HTTPS는 현재 Subdomain not registered이며 소유자가 gymup → VMID132 내부 8080 등록해야 외부 검증 가능.
+운영 HTTPS 연결은 native-gymup → VMID132 내부 8080으로 확인되었고 외부 health 200이다.
 첫 DB/미디어/환경 백업 생성 및 별도 임시 DB 복원 검증 완료. 매일 KST 03:00 systemd timer 등록. 저장 위치 /home/ubuntu/gymup-backups, root 전용. 같은 VM의 로컬 백업이므로 외부 재해 복구 백업은 아님. 자동 삭제 기한은 아직 설정하지 않았으며 정책 확정이 필요함.
 전용 영상은 SFTP /home/ubuntu/gymup-video-incoming 에 <exerciseId>.mp4로 업로드할 수 있도록 비공개 준비 경로를 사용한다. 업로드 후 공개 전 검증이 필요하다.
 이전 기록 API 전체 세트와 최근 세션 선택·기존 대표 필드 및 기록 없음 응답을 외부 개발 HTTPS에서 검증했다. Kotlin test bootJar 통과. 개발/운영 이미지에서 MIT 영상 링크를 제거했다.
-93개 ID 미전달로 나머지 가이드 확장과 전용 영상 연결은 대기 중. 개인정보처리방침 공개문서도 보관 기간/탈퇴 검토와 운영 주체 정보 확정 전이므로 발행하지 않음.
+93개 ID 가이드 확장 반영 중이며 전용 영상 파일 수신만 대기 중. 개인정보처리방침 공개문서도 보관 기간/탈퇴 검토와 운영 주체 정보 확정 전이므로 발행하지 않음.
 
 ## 최종 운영 주소와 93개 ID 수신 (2026-12-08)
 
