@@ -2732,7 +2732,7 @@
           "WORKOUT"
         ],
         "summary": "운동별 이전 기록 조회",
-        "description": "해당 운동의 가장 최근 완료 세션 기록을 조회한다.",
+        "description": "해당 운동 기록이 있는 가장 최근 완료 세션(endedAt 기준)의 전체 완료 세트를 setIndex 오름차순으로 반환한다. 기존 weight/reps/setIndex/performedAt는 선택한 세션에서 weight*reps 최대 세트, 동점이면 큰 setIndex를 가리킨다. beforeWorkoutId 지정 시 해당 소유 세션 생성 이전 세션만 후보에 포함한다. 기록이 없으면 hasPreviousRecord=false, sets=[].",
         "operationId": "get_api_v1_exercises_exerciseId_previous_record",
         "parameters": [
           {
@@ -2757,8 +2757,66 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "exerciseId",
+                    "hasPreviousRecord",
+                    "sets"
+                  ],
+                  "properties": {
+                    "exerciseId": {
+                      "type": "string"
+                    },
+                    "hasPreviousRecord": {
+                      "type": "boolean"
+                    },
+                    "workoutId": {
+                      "type": "string"
+                    },
+                    "weight": {
+                      "type": "number"
+                    },
+                    "reps": {
+                      "type": "integer"
+                    },
+                    "setIndex": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "performedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "sets": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "setIndex",
+                          "weight",
+                          "reps"
+                        ],
+                        "properties": {
+                          "setIndex": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "weight": {
+                            "type": "number"
+                          },
+                          "reps": {
+                            "type": "integer"
+                          },
+                          "durationSeconds": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             },
